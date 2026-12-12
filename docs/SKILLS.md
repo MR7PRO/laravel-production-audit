@@ -16,6 +16,22 @@ Codex ran in a cloud workspace. The five pre-existing skills are stored under [`
 - [Laravel Boost](https://github.com/laravel/boost/tree/1caa4f209ed16a0d0cee120813db9f9af078c522/.ai/laravel/skill/laravel-best-practices) supplied the code review checklist. The original SKILL.md is retained. Blade rule templates were converted to Markdown so the index works without Boost. Command placeholders were rendered as text. Rules requiring newer framework features were excluded from the recommendations.
 - The audit used synthetic data, an isolated SQLite database and local requests. Dependencies and advisory metadata were retrieved from their registries. No remote application was targeted. The [initial audit revision](https://github.com/MR7PRO/laravel-production-audit/tree/c1f81007d5ae339ace1debb7762590f4ca7d3ad6) preserves the application and tests from the import unchanged.
 
+## Script review and verification
+
+Codex performed this source review and final rerun. The [student review](IMPROVEMENTS.md#student-review) covers the five application findings. The table below identifies what each script reads and which conclusion still requires judgment.
+
+| Script or checklist | Input and behavior | Limit checked against the application |
+|---|---|---|
+| [Security reader](../.claude/skills/laravel-security-review/scripts/laravel_security_scan.py#L440) | Reads local text files and checks common PHP and Blade patterns. | A controller signature alone cannot establish ownership. Compare the Form Request and both account outcomes. |
+| [Performance reader](../.claude/skills/laravel-performance/scripts/perf_audit.py#L203) | Inspects local settings and project code. | A clean configuration result missed the unbounded feed. The benchmark measured its cost. |
+| [Query reader](../.claude/skills/eloquent-n-plus-one/scripts/find_n_plus_one.py#L246) | Groups similar queries in the supplied local log. | A low query count says little about the number of rows or fields loaded. Compare the SQL and HTML sizes. |
+| [Test reader](../.claude/skills/laravel-testing/scripts/find_test_smells.py#L131) | Opens PHP tests and searches for selected test smells. | The same clean result was possible with or without post tests. Compare the registered routes to named tests and run the suite. |
+| [Laravel Boost checklist](../.claude/skills/laravel-best-practices/SKILL.md) | Guides a rule-by-rule review of the diff. It has no executable scanner. | [The review notes](evidence/after/review.md) record the rules applied. The added tests check exact sorting and page contents. |
+
+The five instruction files and four Python scripts matched the pinned upstream copies byte for byte during the final review. [SHA-256 manifest](evidence/final/skills.sha256) covers these nine files. On a Linux checkout, run `sha256sum -c docs/evidence/final/skills.sha256` from the root to check the copies. This confirms file identity. It does not replace reviewing the code.
+
+The four scripts use read-mode file access for their inputs. The project runner writes their JSON reports to a separate directory. The final rerun reproduced the archived scanner findings after adding the eight pagination cases. Security still returned eleven signals, assessed in [the security report](SECURITY_REPORT.md#false-positives-and-limitations). The other three scripts found no matching patterns. The [deliberate fault checks](TESTING_REPORT.md#complete-pagination-checks) provide separate evidence that the new tests detect missing and duplicated messages.
+
 ## Repeat the checks
 
 Follow [local setup](../README.md#local-setup) first. Use Python 3.10 or newer with PHP 8.2. Write new results to a separate directory to preserve the original evidence.

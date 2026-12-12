@@ -13,18 +13,20 @@ The [paired test log](evidence/paired-tests.txt) maps each issue ID to the same 
 | Priority | Issue and root cause | Before and impact | Fix and verification |
 |---|---|---|---|
 | 1 · High | S1 · Ownership was checked in the menu but not consistently on the server. | [Three checks failed](evidence/before/regression.txt#L26). A reader received 200 or 302 instead of 403. | [Editor, update and delete checks](../tests/Feature/ChirpTest.php#L46) now require 403 and verify that the text and record survive. |
-| 1 · High | S2 · The policy compared a user relationship with a post. | [The author was denied](evidence/before/regression.txt#L20). Enforcing that policy unchanged would block legitimate edits. | The [policy](../app/Policies/ChirpPolicy.php#L10) compares the user. [The test](../tests/Feature/ChirpTest.php#L35) checks both users and both abilities. |
+| 1 · Medium | S2 · The policy compared a user relationship with a post. | The [policy denied the owner](evidence/before/regression.txt#L20), but the original route did not consult it. S2 had to be fixed with S1 to preserve owner access. | The [policy](../app/Policies/ChirpPolicy.php#L10) compares the user. [The test](../tests/Feature/ChirpTest.php#L35) checks both users and both abilities. |
 | 1 · High | S3 · The user model did not implement the email verification contract. | [An unverified account received 200](evidence/before/regression.txt#L12) on a protected page. | [Verification checks](../tests/Feature/ChirpTest.php#L27) now require a redirect and zero new posts. The [browser run](evidence/after/browser.txt) confirms access after verification. |
-| 2 · Medium | D2 · Creation time alone left ties unresolved. | [The order assertion failed](evidence/before/regression.txt#L53). Page boundaries were unpredictable for tied timestamps. | Add the ID as a secondary sort key. [The boundary test](../tests/Feature/ChirpTest.php#L116) uses 21 posts sharing one timestamp. |
+| 2 · Medium | D2 · Creation time alone left ties unresolved. | [The order assertion failed](evidence/before/regression.txt#L53). The original feed had no tie-breaker. Adding pages without one would leave the boundary ambiguous. | Add the ID as a secondary sort key. [The added checks](TESTING_REPORT.md#complete-pagination-checks) compare every ID and message across all pages. |
 | 2 · Medium | P2 · Eager loading fetched every author column. | [Eight columns were loaded](evidence/before/regression.txt#L61), including fields unused by the template. This concerns hydration, not disclosure in HTML. | Select ID and name only. [The projection test](../tests/Feature/ChirpTest.php#L130) checks the fields and two-query budget. |
+
+Priority 1 groups the access checks that had to change together. The [severity analysis](SECURITY_REPORT.md#validation-and-impact) explains why S2 was downgraded after comparing the direct policy decision with the working owner route.
 
 ## Student review
 
 **Ayham Ayman Ismail Al-Hour · Gaza · 12 December 2026**
 
-These are my conclusions from five evidence questions, translated from Arabic. Codex ran the local tests. The links below connect my judgments to the observed behavior.
+The following five conclusions summarize the student’s answers to guided evidence questions in Arabic. Codex ran the local tests. The separate pagination recommendation below is an analysis by Codex of the recorded measurements.
 
-| Finding | Evidence considered | My conclusion |
+| Finding | Evidence considered | Student conclusion |
 |---|---|---|
 | S1 · Access to the editor | [A reader received HTTP 200](evidence/before/regression.txt#L26) | Hiding the edit button is insufficient. The server must reject the reader’s request with HTTP 403. |
 | S2 · Ownership | [The author failed the permission check](evidence/before/regression.txt#L20) | The policy should compare the author relationship with the currently signed-in user. |
@@ -37,11 +39,19 @@ These are my conclusions from five evidence questions, translated from Arabic. C
 | Priority | Finding | Outcome |
 |---|---|---|
 | Release blocker | S4 · Outdated dependencies | Composer advisories declined from 106 to 42 and npm affected packages from 19 to 6. The remaining entries need review. |
-| High | T1 and T2 · Coverage and database isolation | The original suite passed even with the five issues above. Twelve new tests now run on an isolated in-memory database. |
+| High | T1 and T2 · Coverage and database isolation | The original suite passed even with the five issues above. The 12 paired tests and 8 additional pagination cases use an isolated in-memory database. |
 | High | P1 · Unbounded feed | Pagination reduced the number of rendered posts from 500 to 20. Median kernel time fell from 43.735 to 19.751 ms. |
 | Medium | D1 · Sorting used temporary storage | A reversible index migration removed the temporary sort in the [SQLite plan](evidence/after/feed.json). |
 | Medium to low | C1–C3 · Repeated validation and unused stubs | Both write paths share the same validation rules. The registered routes stayed the same. |
 | Low locally | S5 · Debug default | Debugging is off in the example configuration. Registration uses local log mail. |
+
+## Pagination decision
+
+**Keep a fixed page size of 20 for the feed.** Consider a reader opening the newest messages on a connection with limited bandwidth. At 2,000 stored posts, the initial HTML response fell from 2,415,065 to 35,564 bytes. The server produced the page in 17.617 ms instead of 111.049 ms. These are local kernel timings and uncompressed HTML lengths. Actual transfer time on a mobile network was not measured.
+
+At 20 posts the reader still gets the entire list. The revised implementation took an extra 3.492 ms in this sample. The comparison also includes authorization and dependency changes, so the additional cost cannot be attributed entirely to the paginator. A special small-feed branch would introduce another path to test without demonstrating an end-user benefit.
+
+This decision assumes readers usually want recent messages. A reader who needs all 2,000 would need 100 pages. If full-history browsing becomes common, measure that workflow separately before changing the design. See the [full comparison](PERFORMANCE_REPORT.md#seven-scenarios-across-four-pages).
 
 ## Cross-checks
 
@@ -65,4 +75,6 @@ The [expanded measurement](PERFORMANCE_REPORT.md#seven-scenarios-across-four-pag
 | Shared validation | [e586811](https://github.com/MR7PRO/laravel-production-audit/commit/e5868115f4a9c37c83f1d1ad035244372993c840) |
 | Feed ordering, pagination and index | [34a7c43](https://github.com/MR7PRO/laravel-production-audit/commit/34a7c43c2ffa17074b6a35e04e3ff5238f381312) |
 | Compatible package updates | [b9f2d8a](https://github.com/MR7PRO/laravel-production-audit/commit/b9f2d8a0bb0e26a8d805122e31f0150e6625e824) |
-| Final checks and browser evidence | [89ad5c0](https://github.com/MR7PRO/laravel-production-audit/commit/89ad5c0c91c2d4514120b1204657dffd1d33c977) |
+| Browser and initial post-fix checks | [89ad5c0](https://github.com/MR7PRO/laravel-production-audit/commit/89ad5c0c91c2d4514120b1204657dffd1d33c977) |
+| Paired tests and broader timings | [5a59a30](https://github.com/MR7PRO/laravel-production-audit/commit/5a59a30ae8bc24b0474bc869cf9f5bf70e4e032b) |
+| Full pagination checks and controls | [d487cf8](https://github.com/MR7PRO/laravel-production-audit/commit/d487cf86591d9ef7ec289578136776c04bdd2f1d) |

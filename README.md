@@ -2,9 +2,9 @@
 
 **Ayham Ayman Ismail Al-Hour** · Gaza, Palestine · Web Development 3 · 12 December 2026
 
-> يعطيك العافية دكتور، تحيّة من غزة. أكتر إشي لفت نظري إنّه الصفحة صارت أسرع مع إنّه عدد الاستعلامات ضلّ اثنين. الفرق كان بكمّية البيانات اللي بتنعرض بأول صفحة، وعشان هيك حطّيت القياسات قبل التعديل وبعده جنب بعض.
+> يعطيك العافية دكتور، تحيّة من غزة. بأول صفحة من سجلّ فيه 2000 منشور، عدد الاستعلامات ضلّ اثنين قبل التعديل وبعده. اللي تغيّر هو كمّية البيانات اللي بتنعرض. عشان هيك، التقرير بقارن كمان مع حالة فيها 20 منشور بس.
 
-**Local assessment passed. Production release is on hold.** All 37 tests passed with 121 assertions, including 12 new post tests. The remaining dependency advisories and Laravel 10 support status require a separate upgrade before deployment.
+**Local assessment passed. Production release is on hold.** All [45 tests passed with 219 assertions](docs/evidence/final/phpunit.txt). The 25 original tests are joined by 12 paired regression cases and 8 pagination checks. The remaining dependency advisories and Laravel 10 support status require a separate upgrade before deployment.
 
 [Review five verified findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [Browse the audit history](https://github.com/MR7PRO/laravel-production-audit/commits/main/) · [Run locally](#local-setup)
 
@@ -19,10 +19,10 @@ Codex assisted with the five skills, code review, tests, fixes and documentation
 | Assignment task | Where to review it |
 |---|---|
 | 1 · Project Selection & Setup | [Local setup](#local-setup), [browser results](docs/evidence/after/browser.txt) and [screenshot](docs/evidence/after/feed.png) |
-| 2 · AI Agent & Skills Setup | [Five installed skills](.claude/skills) and [source revisions and instructions](docs/SKILLS.md) |
+| 2 · AI Agent & Skills Setup | [Five installed skills](.claude/skills) and [sources, script review and instructions](docs/SKILLS.md#script-review-and-verification) |
 | 3 · Project Auditing | [Security](docs/SECURITY_REPORT.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Database](docs/DATABASE_REPORT.md) · [Code review](docs/CODE_REVIEW_REPORT.md) · [Testing](docs/TESTING_REPORT.md) |
 | 4 · Validation & Critical Thinking | [Student review](docs/IMPROVEMENTS.md#student-review) · [Priority, causes, impact and five testable findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [False positives](docs/SECURITY_REPORT.md#false-positives-and-limitations) |
-| 5 · Fixing & Optimization | [Improvements and Git revisions](docs/IMPROVEMENTS.md) · [Before](docs/evidence/before) · [After](docs/evidence/after) |
+| 5 · Fixing & Optimization | [Improvements](docs/IMPROVEMENTS.md) · [Pagination decision](docs/IMPROVEMENTS.md#pagination-decision) · [Before](docs/evidence/before) · [After](docs/evidence/after) |
 
 ## Results
 
@@ -36,7 +36,7 @@ Codex assisted with the five skills, code review, tests, fixes and documentation
 | Composer advisories including development packages | 106 | 42 |
 | Affected npm packages | 19 | 6 |
 
-The table summarizes the original [500-post benchmark](docs/PERFORMANCE_REPORT.md#measurement-method). A [second comparison across four pages](docs/PERFORMANCE_REPORT.md#seven-scenarios-across-four-pages) recorded 154 responses. The first page took 84.14% less time at 2,000 posts and 3.492 ms more at 20 posts. The [paired test log](docs/evidence/paired-tests.txt) shows which seven tests changed from fail to pass and which five kept passing. The full suite passed again from a fresh GitHub checkout.
+The table summarizes the original [500-post benchmark](docs/PERFORMANCE_REPORT.md#measurement-method). A [second comparison across four pages](docs/PERFORMANCE_REPORT.md#seven-scenarios-across-four-pages) recorded 154 responses. The first page took 84.14% less time at 2,000 posts and 3.492 ms more at 20 posts. The [paired test log](docs/evidence/paired-tests.txt) shows which seven tests changed from fail to pass and which five kept passing. The [pagination checks](docs/TESTING_REPORT.md#complete-pagination-checks) also caught five deliberately introduced faults in a disposable copy.
 
 ## Local setup
 
@@ -59,6 +59,6 @@ php artisan serve --host=127.0.0.1 --port=8000
 1. Open [local registration](http://127.0.0.1:8000/register) with a synthetic account. The example uses log mail.
 2. Open the latest verification link in `storage/logs/laravel.log` on the same machine. Keep the link, environment file and logs private.
 3. Select **Chirps**, create a message, then edit and delete it through the author menu. There are no shared credentials.
-4. Run `php artisan test --filter=ChirpTest` for the focused suite. If local configuration was cached, run `php artisan config:clear` before testing.
+4. For focused checks, run `php artisan test --filter=ChirpTest` and `php artisan test --filter=FeedPaginationTest`. If the local configuration was cached, run `php artisan config:clear` before testing.
 
 ![Local Chromium session with a synthetic Arabic message](docs/evidence/after/feed.png)

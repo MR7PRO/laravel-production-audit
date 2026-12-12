@@ -1,6 +1,6 @@
 # Testing and quality assurance
 
-**All 37 tests passed with 121 assertions.** A fresh GitHub checkout reproduced the result. PHPUnit used an in-memory SQLite database. The browser used a separate SQLite file.
+**All 45 tests passed with 219 assertions.** A fresh GitHub checkout reproduced the result. PHPUnit used an in-memory SQLite database. The browser used a separate SQLite file.
 
 | Issue | File & Line | Severity | Suggested Solution |
 |---|---|---|---|
@@ -14,13 +14,15 @@
 | Original suite | 25 | 25 | 0 | 59 | [Log](evidence/before/phpunit.txt) |
 | New tests against the original app | 12 | 5 | 7 | 48 | [Failures](evidence/before/regression.txt) |
 | Identical tests after fixes | 12 | 12 | 0 | 62 | [Log](evidence/after/regression.txt) |
-| Full suite after dependency updates | 37 | 37 | 0 | 121 | [Log](evidence/after/phpunit.txt) |
+| Earlier full suite following dependency updates | 37 | 37 | 0 | 121 | [Log](evidence/after/phpunit.txt) |
+| Additional pagination cases in isolation | 8 | 8 | 0 | 98 | [Named results](evidence/final/pagination.txt) |
+| Final full suite | 45 | 45 | 0 | 219 | [Log](evidence/final/phpunit.txt) |
 
 A failing test stops at its first failed assertion. This explains why the initial run reached fewer assertions. The feature test file is identical at the [first failing revision](https://github.com/MR7PRO/laravel-production-audit/blob/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2/tests/Feature/ChirpTest.php) and in the final application. Local paths were removed from the archived output. Long rendered HTML was omitted from the ordering failure.
 
 ## Paired verification
 
-The [replay log](evidence/paired-tests.txt) lists the before and after verdict for each of the 12 cases. Seven failing tests represent five root causes because S1 covers three separate actions. The remaining five stayed green in both versions. These cases are already included in the total of 37.
+The [replay log](evidence/paired-tests.txt) lists the before and after verdict for each of the 12 cases. Seven failing tests represent five root causes because S1 covers three separate actions. The remaining five stayed green in both versions. These 12 cases are included in both full-suite totals. The original paired test file remains unchanged.
 
 The [replay script](../tools/verify_findings.py) checks that both copies of ChirpTest.php are byte-for-byte identical, then compares the case names and outcomes in the two PHPUnit JUnit reports. It rejects errors, skipped cases or changes to the expected failure set. Follow the [two-checkout instructions](PERFORMANCE_REPORT.md#how-to-reproduce-the-comparison) to reproduce it. The expanded benchmark separately verified 154 local responses across four pages.
 
@@ -35,6 +37,24 @@ The [replay script](../tools/verify_findings.py) checks that both copies of Chir
 | [Feed behavior](../tests/Feature/ChirpTest.php#L116) | Tied timestamps, stable page boundaries, two queries and the author projection are checked. |
 
 The testing skill reported no test smells [before](evidence/before/laravel-testing.json) or [after](evidence/after/laravel-testing.json). Comparing registered routes to the test suite revealed the coverage gap. The pass rate does not measure line coverage.
+
+## Complete pagination checks
+
+The [additional test class](../tests/Feature/FeedPaginationTest.php) uses three authors and fixed timestamps. Seven cases cover 0, 1, 19, 20, 21, 40 and 41 posts. Each follows the paginator’s next link, compares the complete ordered IDs and rendered messages on every page, checks disjointness against all prior pages and verifies that navigation stops at the correct page. The combined sequence must match every saved ID exactly once. An eighth case gives the older post the larger ID to check that creation time still wins.
+
+**Would these tests catch a real error?** In a disposable local copy, Codex applied one fault at a time, cleared compiled views and reran only these eight cases. The [control log](evidence/final/pagination-controls.txt) records the results.
+
+| Temporary change | Failing cases out of 8 |
+|---|---:|
+| Unchanged control | 0 |
+| Skip the tenth rendered post | 5 |
+| Print the tenth message twice | 5 |
+| Reverse the secondary ID order | 5 |
+| Remove the creation-time sort | 1 |
+| Reduce page size to 19 | 4 |
+| Restored control | 0 |
+
+All five changes caused assertion failures with zero execution errors. These experiments validate the sensitivity of the tests. They are excluded from the count of original application defects. The submitted application contains none of the temporary edits. Run `php artisan test --filter=FeedPaginationTest` to repeat the normal control.
 
 ## Browser check
 
