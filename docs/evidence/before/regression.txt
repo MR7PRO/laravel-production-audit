@@ -1,0 +1,83 @@
+PHPUnit 10.5.10 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.32
+Configuration: phpunit.xml
+
+.FFFFF....FF                                                      12 / 12 (100%)
+
+Time: 00:00.404, Memory: 42.50 MB
+
+There were 7 failures:
+
+1) Tests\Feature\ChirpTest::test_unverified_accounts_are_redirected_to_verification
+Expected response status code [201, 301, 302, 303, 307, 308] but received 200.
+Failed asserting that false is true.
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:173
+tests/Feature/ChirpTest.php:30
+vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:177
+
+2) Tests\Feature\ChirpTest::test_owner_policy_allows_update_and_delete_only_for_author
+Failed asserting that false is true.
+
+tests/Feature/ChirpTest.php:41
+vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:177
+
+3) Tests\Feature\ChirpTest::test_reader_cannot_open_another_authors_editor
+Expected response status code [403] but received 200.
+Failed asserting that 200 is identical to 403.
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:148
+vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:141
+tests/Feature/ChirpTest.php:49
+vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:177
+
+4) Tests\Feature\ChirpTest::test_reader_cannot_change_another_authors_message
+Expected response status code [403] but received 302.
+Failed asserting that 302 is identical to 403.
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:148
+vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:141
+tests/Feature/ChirpTest.php:56
+vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:177
+
+5) Tests\Feature\ChirpTest::test_reader_cannot_remove_another_authors_message
+Expected response status code [403] but received 302.
+Failed asserting that 302 is identical to 403.
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:148
+vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:141
+tests/Feature/ChirpTest.php:63
+vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:177
+
+6) Tests\Feature\ChirpTest::test_equal_timestamps_have_stable_pages_with_no_overlap
+[Rendered HTML omitted. Ordering assertion follows.]
+' contains "record-2." in specified order..
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:615
+tests/Feature/ChirpTest.php:124
+vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:177
+
+7) Tests\Feature\ChirpTest::test_feed_eager_loads_only_id_and_name_in_two_queries
+Failed asserting that two arrays are equal.
+--- Expected
++++ Actual
+@@ @@
+ Array (
+-    0 => 'id'
+-    1 => 'name'
++    0 => 'created_at'
++    1 => 'email'
++    2 => 'email_verified_at'
++    3 => 'id'
++    4 => 'name'
++    5 => 'password'
++    6 => 'remember_token'
++    7 => 'updated_at'
+ )
+
+tests/Feature/ChirpTest.php:145
+vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:177
+
+FAILURES!
+Tests: 12, Assertions: 48, Failures: 7.
