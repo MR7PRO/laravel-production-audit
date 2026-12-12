@@ -1,6 +1,6 @@
 # Testing and quality assurance
 
-**All 45 tests passed with 219 assertions.** A fresh GitHub checkout reproduced the result. PHPUnit used an in-memory SQLite database. The browser used a separate SQLite file.
+**All [51 tests passed with 243 assertions](evidence/submission/phpunit.txt).** The default PHPUnit suite includes all six message boundary cases. PHPUnit used an in-memory SQLite database. The browser used a separate SQLite file.
 
 | Issue | File & Line | Severity | Suggested Solution |
 |---|---|---|---|
@@ -16,7 +16,8 @@
 | Identical tests after fixes | 12 | 12 | 0 | 62 | [Log](evidence/after/regression.txt) |
 | Earlier full suite following dependency updates | 37 | 37 | 0 | 121 | [Log](evidence/after/phpunit.txt) |
 | Additional pagination cases in isolation | 8 | 8 | 0 | 98 | [Named results](evidence/final/pagination.txt) |
-| Final full suite | 45 | 45 | 0 | 219 | [Log](evidence/final/phpunit.txt) |
+| After pagination coverage | 45 | 45 | 0 | 219 | [Log](evidence/final/phpunit.txt) |
+| Submission including message boundaries | 51 | 51 | 0 | 243 | [Named results](evidence/submission/phpunit.txt) |
 
 A failing test stops at its first failed assertion. This explains why the initial run reached fewer assertions. The feature test file is identical at the [first failing revision](https://github.com/MR7PRO/laravel-production-audit/blob/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2/tests/Feature/ChirpTest.php) and in the final application. Local paths were removed from the archived output. Long rendered HTML was omitted from the ordering failure.
 
@@ -50,10 +51,10 @@ Following [Ayham’s independent check](STUDENT_REVIEW.md#my-independent-check-o
 
 The accepted case matters because a handler that rejected every submission would also preserve the database in all four invalid cases. The [original regression test](../tests/Feature/ChirpTest.php#L95) covers whitespace, long input and arrays. This replay adds a literal empty string and checks the saved value immediately after each request, including an edit at the exact limit.
 
-Run this [supplementary check](evidence/post-review/ChirpBoundaryTest.php) separately from the project root. It is outside the 45-test suite and the before-and-after comparison.
+The [six cases](../tests/Feature/ChirpBoundaryTest.php) now run with `php artisan test`. The earlier 12-case comparison remains unchanged. To repeat only the boundary cases, run the following from the project root.
 
 ```sh
-vendor/bin/phpunit --testdox docs/evidence/post-review/ChirpBoundaryTest.php
+vendor/bin/phpunit --testdox tests/Feature/ChirpBoundaryTest.php
 ```
 
 PHP 8.2.32 and PHPUnit 10.5.67 produced the following results.

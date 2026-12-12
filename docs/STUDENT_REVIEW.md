@@ -44,7 +44,7 @@ After the [student review was recorded](https://github.com/MR7PRO/laravel-produc
 |---|---|
 | Skill files | All five instruction files and four scripts matched the archived SHA-256 manifest. |
 | Five findings | The replay reproduced the same seven initial failures and twelve final passes using identical test code. |
-| Full application suite | All 45 tests passed with 219 assertions. |
+| Suite at that revision | All 45 tests passed with 219 assertions. The [submission suite](evidence/submission/phpunit.txt) also includes the six validation cases, bringing the total to 51 tests and 243 assertions. |
 | Feed check | All [11 additional samples](evidence/post-review/feed.json) rendered 20 posts with [two queries](evidence/post-review/queries.json). |
 | Four automated reviews | The findings matched the archived results. The security scanner still returned 11 signals, discussed in the [security assessment](SECURITY_REPORT.md#false-positives-and-limitations). |
 

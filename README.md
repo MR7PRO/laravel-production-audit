@@ -1,10 +1,10 @@
 # Chirper · Laravel production readiness audit
 
-**Ayham Ayman Ismail Al-Hour** · Gaza, Palestine · Web Development 3 · 12 December 2026
+**Ayham Ayman Ismail Al-Hour** · Student ID **120221684** · Web Development 3 · 12 December 2026
 
-> يعطيك العافية دكتور، تحيّة من غزة. بأول صفحة من سجلّ فيه 2000 منشور، عدد الاستعلامات ضلّ اثنين قبل التعديل وبعده. اللي تغيّر هو كمّية البيانات اللي بتنعرض. عشان هيك، التقرير بقارن كمان مع حالة فيها 20 منشور بس.
+> ألف تحية إلك دكتور، معك أيهم من وسط النصيرات. أكتر إشي لفت انتباهي في الشغل إنّه بتجربة الصفحة على ٢٠٠٠ منشور، عدد الاستعلامات ضلّ اثنين قبل التعديل وبعده. الفرق كان في كمّية البيانات اللي بتحمّلها الصفحة، وعشان هيك حطّيت بالتقرير مقارنة كمان بحالة فيها ٢٠ منشور بس.
 
-**Local assessment passed. Production release is on hold.** All [45 tests passed with 219 assertions](docs/evidence/final/phpunit.txt). The 25 original tests are joined by 12 paired regression cases and 8 pagination checks. The remaining dependency advisories and Laravel 10 support status require a separate upgrade before deployment.
+**Local assessment passed. Production release is on hold.** All [51 tests passed with 243 assertions](docs/evidence/submission/phpunit.txt). The 25 original tests are joined by 12 paired regression cases, 8 pagination checks and 6 message boundary cases. The remaining dependency advisories and Laravel 10 support status require a separate upgrade before deployment.
 
 [Personal review and supervision](docs/STUDENT_REVIEW.md) · [Review five verified findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [Browse the audit history](https://github.com/MR7PRO/laravel-production-audit/commits/main/) · [Run locally](#local-setup)
 
@@ -59,6 +59,6 @@ php artisan serve --host=127.0.0.1 --port=8000
 1. Open [local registration](http://127.0.0.1:8000/register) with a synthetic account. The example uses log mail.
 2. Open the latest verification link in `storage/logs/laravel.log` on the same machine. Keep the link, environment file and logs private.
 3. Select **Chirps**, create a message, then edit and delete it through the author menu. There are no shared credentials.
-4. For focused checks, run `php artisan test --filter=ChirpTest` and `php artisan test --filter=FeedPaginationTest`. If the local configuration was cached, run `php artisan config:clear` before testing.
+4. For focused checks, run `php artisan test --filter=ChirpTest`, `php artisan test --filter=FeedPaginationTest` and `php artisan test --filter=ChirpBoundaryTest`. If the local configuration was cached, run `php artisan config:clear` before testing.
 
 ![Local Chromium session with a synthetic Arabic message](docs/evidence/after/feed.png)
