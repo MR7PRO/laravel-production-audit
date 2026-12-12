@@ -48,6 +48,6 @@ The [review runner](../tools/review.py) accepts scanner status 0 or 1 and saves 
 
 For the baseline, use a separate local checkout of `c1f8100` with its own lockfiles and the same setup. Explicitly configure log mail and SQLite. For the initial failures use a separate checkout of `1acc588` and run `php artisan test --filter=ChirpTest`. Keep both checkouts local.
 
-## Course method
+## Audit workflow
 
-The supplied Professional Vibe Coding notes informed four decisions. Lecture 006 covers reusable skills, 012 limits unrelated changes, 015 informs repeatable measurement and 017 emphasizes root causes. Evidence collection preceded application changes, and the same regression cases ran again afterward.
+The initial review recorded observations without changing application code. Each proposed fix had to address a documented finding. The [paired test results](evidence/paired-tests.txt) show how the same cases behaved before and after the fixes. The [performance comparison](PERFORMANCE_REPORT.md#seven-scenarios-across-four-pages) records both gains and regressions across four pages.
