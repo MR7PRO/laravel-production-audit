@@ -1,0 +1,25 @@
+P2 | Codex local control | 93b3e5a9d8721502a429141155db057aefba4434
+PHP CLI | SQLite :memory: | synthetic authors | one GET /chirps per process
+Source: tools/scenario.php feed 20 after | capture DB::getQueryLog() before disabling the log
+Detector: find_n_plus_one.py queries.json --threshold N --json
+
+Submitted | Chirp::with('user:id,name') | HTTP 200 | 20 messages | 2 statements
+   1 x select * from "chirps" order by "created_at" desc, "id" desc limit 21 offset 0
+   1 x select "id", "name" from "users" where "users"."id" in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+  threshold=3 | patterns=0 | peak repeats reported=none | exit=0
+
+All author columns | Chirp::with('user') | HTTP 200 | 20 messages | 2 statements
+   1 x select * from "chirps" order by "created_at" desc, "id" desc limit 21 offset 0
+   1 x select * from "users" where "users"."id" in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+  threshold=3 | patterns=0 | peak repeats reported=none | exit=0
+
+Lazy loading | Chirp::query() | HTTP 200 | 20 messages | 21 statements
+   1 x select * from "chirps" order by "created_at" desc, "id" desc limit 21 offset 0
+  20 x select * from "users" where "users"."id" = ? limit 1
+  threshold=3 | patterns=1 | peak repeats reported=20 | exit=1
+  threshold=21 | patterns=0 | peak repeats reported=none | exit=0
+
+Restored | Chirp::with('user:id,name') | HTTP 200 | 20 messages | 2 statements
+   1 x select * from "chirps" order by "created_at" desc, "id" desc limit 21 offset 0
+   1 x select "id", "name" from "users" where "users"."id" in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+  threshold=3 | patterns=0 | peak repeats reported=none | exit=0

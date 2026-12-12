@@ -41,3 +41,5 @@ After the [student review was recorded](https://github.com/MR7PRO/laravel-produc
 | Four automated reviews | The findings matched the archived results. The security scanner still returned 11 signals, discussed in the [security assessment](SECURITY_REPORT.md#false-positives-and-limitations). |
 
 The rerun checks reproducibility. The student statement above records personal supervision. The [release decision](IMPROVEMENTS.md) remains unchanged.
+
+For P2, Codex also [varied the author loading strategy](DATABASE_REPORT.md#p2-controlled-comparison) while holding the page contents fixed. The [SQL log](evidence/post-review/author-queries.txt) shows why a clean scanner result alone cannot rule out repeated lookups.

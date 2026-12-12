@@ -24,3 +24,24 @@ The plan in the [first sample](evidence/before/feed.json) needed temporary stora
 The original feed had no pages and no defined order for tied timestamps. Its [first ordering failure](evidence/before/regression.txt#L53) shows why a tie-breaker matters when introducing pagination. It does not establish that the original interface duplicated posts across pages.
 
 The [paired test](../tests/Feature/ChirpTest.php#L116) freezes time and checks selected records at the 20/21 boundary. The [additional suite](../tests/Feature/FeedPaginationTest.php) follows the actual next links, matches every returned ID and rendered message to the fixture, and checks that the combined pages contain exactly the original IDs once each. It also verifies that a later timestamp wins over a higher ID. The secondary key gives a predictable order for a fixed dataset. Concurrent inserts can still shift offset-based pages. Cursor pagination is worth evaluating if users regularly browse deep into a changing feed.
+
+## P2 controlled comparison
+
+Could selecting fewer author fields explain the two-query result? Codex tested this on a disposable copy of [93b3e5a](https://github.com/MR7PRO/laravel-production-audit/tree/93b3e5a9d8721502a429141155db057aefba4434). Each request rendered the same 20 messages from 20 distinct authors with HTTP 200. The feed order, page size and view stayed fixed.
+
+| Author loading strategy | Feed queries | Author queries | Repeated patterns at threshold 3 |
+|---|---:|---:|---:|
+| Submitted, eager load ID and name | 1 | 1 | 0 |
+| Eager load all columns | 1 | 1 | 0 |
+| Deliberately omit eager loading | 1 | 20 | 1 |
+| Restore submitted code | 1 | 1 | 0 |
+
+**Eager loading kept the author lookup to one query.** Selecting two fields changed the columns returned. The 21-query case was a deliberate control in a temporary copy. The [original feed](evidence/before/queries.json) already used a single batched lookup.
+
+The [query detector](../.claude/skills/eloquent-n-plus-one/scripts/find_n_plus_one.py) flagged the 20 individual lookups at threshold 3. At threshold 21 it reported zero patterns on the very same log. The threshold counts repetitions of one SQL pattern. Only 20 of the 21 statements shared a pattern. This is why the assessment also checks the SQL directly.
+
+### Reproduce the comparison
+
+1. In a disposable [local setup](../README.md#local-setup), insert `file_put_contents('queries.json', json_encode(DB::getQueryLog(), JSON_THROW_ON_ERROR));` immediately before `DB::disableQueryLog();` in [the scenario runner](../tools/scenario.php).
+2. In [the feed query](../app/Http/Controllers/ChirpController.php#L15), use each starting expression in the [execution log](evidence/post-review/author-queries.txt) in turn. Keep the rest of the query unchanged.
+3. For each variant, run `php tools/scenario.php feed 20 after` and then `python3 .claude/skills/eloquent-n-plus-one/scripts/find_n_plus_one.py queries.json --threshold 3 --json`. The deliberate lazy-loading case returns exit code 1. Repeat the detector on that log with `--threshold 21` before restoring the submitted expression.
