@@ -1,0 +1,61 @@
+Follow-up verification after the student review
+Revision: efc2d176c337053327d073b46b50aa6abcf27de3
+Started (UTC): 2026-12-12 18:55:44
+Executed by Codex in a local workspace with synthetic data and in-memory SQLite.
+
+$ sha256sum -c docs/evidence/final/skills.sha256
+.claude/skills/eloquent-n-plus-one/SKILL.md: OK
+.claude/skills/laravel-best-practices/SKILL.md: OK
+.claude/skills/laravel-performance/SKILL.md: OK
+.claude/skills/laravel-security-review/SKILL.md: OK
+.claude/skills/laravel-testing/SKILL.md: OK
+.claude/skills/eloquent-n-plus-one/scripts/find_n_plus_one.py: OK
+.claude/skills/laravel-performance/scripts/perf_audit.py: OK
+.claude/skills/laravel-security-review/scripts/laravel_security_scan.py: OK
+.claude/skills/laravel-testing/scripts/find_test_smells.py: OK
+
+$ python tools/verify_findings.py <baseline-checkout>
+Paired PHPUnit replay | SQLite in memory | synthetic users
+Same test source SHA-256: 7db3d186067c44905065bf7b2a2d695496146b5fb614223ace51ad570de04001
+ID   Before   After   Test
+D2   FAIL     PASS    test_equal_timestamps_have_stable_pages_with_no_overlap
+P2   FAIL     PASS    test_feed_eager_loads_only_id_and_name_in_two_queries
+S1   FAIL     PASS    test_reader_cannot_change_another_authors_message
+S1   FAIL     PASS    test_reader_cannot_open_another_authors_editor
+S1   FAIL     PASS    test_reader_cannot_remove_another_authors_message
+S2   FAIL     PASS    test_owner_policy_allows_update_and_delete_only_for_author
+S3   FAIL     PASS    test_unverified_accounts_are_redirected_to_verification
+--   PASS     PASS    test_author_can_create_read_edit_and_delete
+--   PASS     PASS    test_deleted_message_returns_not_found
+--   PASS     PASS    test_guests_must_log_in
+--   PASS     PASS    test_invalid_text_cannot_create_or_replace_a_message
+--   PASS     PASS    test_owner_is_derived_from_the_session_and_text_is_escaped
+Five findings | seven failing cases now pass | five additional cases still pass
+Paired results match the archived results exactly.
+
+$ vendor/bin/phpunit
+PHPUnit 10.5.67 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.32
+Configuration: phpunit.xml
+
+.............................................                     45 / 45 (100%)
+
+Time: 00:01.394, Memory: 48.50 MB
+
+OK (45 tests, 219 assertions)
+
+$ python tools/measure.py <new-output-directory>
+{'ms': 19.452, 'peak_delta_bytes': 2811112, 'html_bytes': 35622, 'rows': 20, 'query_count': 2} [{'id': 8, 'parent': 0, 'notused': 0, 'detail': 'SCAN chirps USING INDEX chirps_feed_order'}]
+$ python tools/review.py <new-output-directory>
+laravel-security-review 1
+laravel-performance 0
+eloquent-n-plus-one 0
+laravel-testing 0
+Exit 1 on the security check means findings require review.
+All 11 recorded first-page requests returned 20 posts using 2 queries each.
+laravel-security-review matches the archived result.
+laravel-performance matches the archived result.
+eloquent-n-plus-one matches the archived result.
+laravel-testing matches the archived result.
+Finished (UTC): 2026-12-12 18:55:49

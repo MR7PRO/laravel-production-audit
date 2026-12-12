@@ -27,3 +27,17 @@ The [paired test record](evidence/paired-tests.txt) maps the five findings to se
 For the distinction between a policy decision and the behavior of a route, compare [the failed S2 case](evidence/paired-tests.txt#L9) with [the passing owner workflow](evidence/paired-tests.txt#L11). The [severity analysis](SECURITY_REPORT.md#validation-and-impact) explains why the two results can coexist.
 
 The [skills manifest](evidence/final/skills.sha256) identifies the five instruction files and four scripts. The [review checklist](evidence/after/review.md) covers the fifth skill, which has no executable scanner.
+
+## Follow-up verification by Codex
+
+After the [student review was recorded](https://github.com/MR7PRO/laravel-production-audit/commit/efc2d176c337053327d073b46b50aa6abcf27de3), Codex repeated the local checks on that revision. The [execution record](evidence/post-review/verification.txt) identifies the tested revision and the commands used.
+
+| Check | Observed result |
+|---|---|
+| Skill files | All five instruction files and four scripts matched the archived SHA-256 manifest. |
+| Five findings | The replay reproduced the same seven initial failures and twelve final passes using identical test code. |
+| Full application suite | All 45 tests passed with 219 assertions. |
+| Feed check | All [11 additional samples](evidence/post-review/feed.json) rendered 20 posts with [two queries](evidence/post-review/queries.json). |
+| Four automated reviews | The findings matched the archived results. The security scanner still returned 11 signals, discussed in the [security assessment](SECURITY_REPORT.md#false-positives-and-limitations). |
+
+The rerun checks reproducibility. The student statement above records personal supervision. The [release decision](IMPROVEMENTS.md) remains unchanged.
