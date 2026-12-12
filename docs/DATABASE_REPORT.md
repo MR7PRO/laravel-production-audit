@@ -1,23 +1,24 @@
-# قاعدة البيانات واستعلامات Eloquent
+# Database and Eloquent audit
 
-للمستخدم عدة منشورات من خلال `User::chirps()`، ولكل منشور مؤلف من خلال `Chirp::user()`. يربط المفتاح `chirps.user_id` الجدولين مع الحذف المتسلسل. لا يغيّر الإصلاح ملكية السجلات أو بنية المحتوى.
+A user has many posts through `User::chirps()`. Each post belongs to one user through `Chirp::user()`. The foreign key `chirps.user_id` cascades deletes. The changes preserve ownership and message storage.
 
-| المشكلة | الملف والسطر في البداية | الخطورة | الحل المقترح والمطبّق |
+| Issue | File & Line | Severity | Suggested Solution |
 |---|---|---|---|
-| D1 فرز مؤقت لكل السجل | database/migrations/2024_02_12_182246_create_chirps_table.php 14–19 | متوسطة | إضافة فهرس مركّب للترتيب في هجرة مستقلة قابلة للتراجع. |
-| D2 نتائج غير محسومة عند تساوي وقت الإنشاء | app/Http/Controllers/ChirpController.php 18 | متوسطة | ترتيب تنازلي حسب created_at ثم id، واختبار صفحتين بنفس الطابع الزمني. |
-| P2 كل أعمدة المستخدم تُحمّل في الذاكرة | app/Http/Controllers/ChirpController.php 18 | متوسطة | تحديد حقلي الربط والعرض وإبقاء eager loading. |
+| D1 · SQLite builds a temporary sort for the feed | `database/migrations/2024_02_12_182246_create_chirps_table.php:14–19` | Medium | Add a reversible migration for an index matching the feed order. |
+| D2 · Tied timestamps give no guaranteed order | `app/Http/Controllers/ChirpController.php:18` | Medium | Sort by creation time descending, then ID descending. Check page boundaries with tied timestamps. |
+| P2 · All author columns are hydrated | `app/Http/Controllers/ChirpController.php:18` | Medium | Keep eager loading and select the author ID and name only. |
 
-## الدليل
+## Query evidence
 
-| الاختبار | قبل | بعد |
+| Check | Before | After |
 |---|---|---|
-| خطة SQLite | SCAN chirps ثم USE TEMP B-TREE FOR ORDER BY | SCAN chirps USING INDEX chirps_feed_order |
-| استعلام المنشورات | دون حد أو مفتاح فاصل | ترتيب مزدوج وحد 21 لإظهار 20 وتحديد وجود صفحة تالية |
-| أعمدة علاقة المؤلف | 8 | 2 |
-| استعلامات GET /chirps | 2 | 2 |
+| SQLite query plan | SCAN chirps, then USE TEMP B-TREE FOR ORDER BY | SCAN chirps USING INDEX chirps_feed_order |
+| Feed query | No limit or tie-breaker | Two sort keys, 21 rows requested to show 20 and detect a next page |
+| Author columns loaded | 8 | 2 |
+| SQL statements for the first page | 2 | 2 |
 
-- [SQL الأصلي](evidence/before/queries.json) و[SQL النهائي](evidence/after/queries.json) يثبتان أن تحميل المستخدمين كان مجمّعًا منذ البداية. لم يجد فحص التكرار بنصاب 3 أي نمط [قبل](evidence/before/eloquent-n-plus-one.json) أو [بعد](evidence/after/eloquent-n-plus-one.json). لذلك رُفض تشخيص N+1 لهذه العينة.
-- تسجل مصفوفة plan في [العينة الأولى](evidence/before/feed.json) و[الأخيرة](evidence/after/feed.json) تغيّر طريقة الفرز. لا تعني قراءة الفهرس أن عدد الصفوف المقروءة صفر.
-- أثبت [اختبار الترتيب](../tests/Feature/ChirpTest.php#L116) الفصل بين 21 رسالة متساوية الوقت على صفحتين ثابتتين. يظل تغيّر البيانات بين طلبين مؤثرًا في الصفحات المعتمدة على الإزاحة. يمكن تقييم cursor pagination مستقبلًا عند كثرة الكتابات أو تصفح أعماق كبيرة.
-- طُبّقت [الهجرة](../database/migrations/2026_12_12_175353_add_feed_order_index_to_chirps_table.php) ثم أُلغي آخر تغيير وأُعيد تطبيقه على قاعدة محلية. يضيف الفهرس تكلفة تخزين وكتابة. يجب مراجعة الخطة مجددًا إذا تغيّر المحرك إلى MySQL أو PostgreSQL.
+**N+1 was ruled out for this request.** Both the [original](evidence/before/queries.json) and [final](evidence/after/queries.json) logs show one feed query and one batched author query. The detector found no pattern at a threshold of three repetitions in either [run one](evidence/before/eloquent-n-plus-one.json) or [run two](evidence/after/eloquent-n-plus-one.json).
+
+The plan in the [first sample](evidence/before/feed.json) needed temporary storage for ordering. The [final plan](evidence/after/feed.json) uses the index. It still reads index entries. The migration was applied, rolled back one step and reapplied locally. The [new index](../database/migrations/2026_12_12_175353_add_feed_order_index_to_chirps_table.php) adds storage and write cost. Recheck the plan if the target engine changes.
+
+The [boundary test](../tests/Feature/ChirpTest.php#L116) freezes time and checks 21 records across two pages. The secondary key gives a predictable order for a fixed dataset. Concurrent inserts can still shift offset-based pages. Cursor pagination is worth evaluating if users regularly browse deep into a changing feed.

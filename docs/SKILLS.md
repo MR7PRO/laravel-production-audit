@@ -1,24 +1,24 @@
-# مصادر المهارات وسجل الاستخدام
+# AI agent and skills setup
 
-استُخدم Codex في مساحة العمل السحابية. حُفظت خمس مهارات منشورة مسبقًا في [مجلد المشروع](../.claude/skills) مع ملفات التعليمات والمراجع وتراخيص MIT. قُرئت التعليمات وطُبّقت على المشروع مباشرة، وشُغّلت سكربتات المهارات الأربع التي تُرفق سكربتات. لا يتطلب ذلك تثبيت Claude Code.
+Codex ran in a cloud workspace. The five pre-existing skills are stored under [`.claude/skills`](../.claude/skills) with their instructions, references and MIT notices. The agent applied the instructions directly. Four skills include Python scripts. The Laravel Boost skill provides rule files for a code review.
 
-| المجال | المهارة المثبتة | التطبيق والدليل |
-|---|---|---|
-| الأمان | [laravel-security-review](../.claude/skills/laravel-security-review/SKILL.md) | قراءة ساكنة محلية ومراجعة الوسيط والسياسة والتحقق والحزم. [قبل](evidence/before/laravel-security-review.json) · [بعد](evidence/after/laravel-security-review.json) |
-| الأداء | [laravel-performance](../.claude/skills/laravel-performance/SKILL.md) | مراجعة الإعدادات والتحميل والذاكرة، وقياس صفحة حقيقية داخل التطبيق. [قبل](evidence/before/laravel-performance.json) · [بعد](evidence/after/laravel-performance.json) |
-| قاعدة البيانات | [eloquent-n-plus-one](../.claude/skills/eloquent-n-plus-one/SKILL.md) | تحليل سجل طلب واحد ومقارنته بخطة SQLite. [قبل](evidence/before/eloquent-n-plus-one.json) · [بعد](evidence/after/eloquent-n-plus-one.json) |
-| جودة الكود | [laravel-best-practices](../.claude/skills/laravel-best-practices/SKILL.md) | مراجعة القواعد مقابل الكود ثم الفرق. لا يوجد سكربت لهذه المهارة. [قبل](evidence/before/review.md) · [بعد](evidence/after/review.md) |
-| الاختبارات | [laravel-testing](../.claude/skills/laravel-testing/SKILL.md) | رصد أنماط الاختبار، ثم مقارنة التغطية بالمسارات وتشغيل PHPUnit. [قبل](evidence/before/laravel-testing.json) · [بعد](evidence/after/laravel-testing.json) |
+| Skill Category | Installed skill | How it was applied | Evidence |
+|---|---|---|---|
+| Security Audit | [laravel-security-review](../.claude/skills/laravel-security-review/SKILL.md) | Review local routes, policies, forms, validation and dependency advisories. | [Before](evidence/before/laravel-security-review.json) · [After](evidence/after/laravel-security-review.json) |
+| Performance Audit | [laravel-performance](../.claude/skills/laravel-performance/SKILL.md) | Review configuration and caching. Measure time, memory and HTML for a local feed request. | [Before](evidence/before/laravel-performance.json) · [After](evidence/after/laravel-performance.json) |
+| Database Optimization | [eloquent-n-plus-one](../.claude/skills/eloquent-n-plus-one/SKILL.md) | Inspect a single request’s query log and compare SQLite query plans. | [Before](evidence/before/eloquent-n-plus-one.json) · [After](evidence/after/eloquent-n-plus-one.json) |
+| Code Review & Architecture | [laravel-best-practices](../.claude/skills/laravel-best-practices/SKILL.md) | Compare Laravel 10 code with the applicable rules. Review the diff a second time. | [Before](evidence/before/review.md) · [After](evidence/after/review.md) |
+| Testing & Quality Assurance | [laravel-testing](../.claude/skills/laravel-testing/SKILL.md) | Inspect test patterns, compare coverage to routes, then run PHPUnit. | [Before](evidence/before/laravel-testing.json) · [After](evidence/after/laravel-testing.json) |
 
-## أصل النسخ وسلامة التشغيل
+## Source revisions and review
 
-- [Saizul Amin · laravel-php-skills](https://github.com/saizul/laravel-php-skills/tree/7424ec98c3c51f1035b7117a32dcd4aef012fa72/skills) مصدر المهارات ذات السكربتات. نُسخت المجلدات كما هي وأُرفق ترخيص المصدر مع كل منها. روجعت الاستيرادات وعمليات القراءة والكتابة ونقاط الدخول قبل التشغيل. تقرأ البرامج المحلية ملفات المشروع أو سجل استعلامات اصطناعي وتكتب النتائج إلى المخرج القياسي.
-- [Laravel Boost](https://github.com/laravel/boost/tree/1caa4f209ed16a0d0cee120813db9f9af078c522/.ai/laravel/skill/laravel-best-practices) مصدر قواعد المراجعة. نُقلت القواعد بصيغة Markdown. حُوّلت قوالب Blade المرفقة إلى ملفات md لتعمل روابط الفهرس دون تثبيت Boost، واستُبدلت تعليمات طباعة الأوامر بنصوصها. بقي ملف SKILL.md الأصلي. استُبعدت تقنيات الإصدارات الأحدث غير المناسبة لـLaravel 10.
-- حُصرت التجربة في قاعدة محلية ومستخدمين وهميين. بخلاف تنزيل الحزم والرجوع إلى فهارس التنبيهات، لم تُوجَّه الفحوص إلى خدمة خارجية. تُستخدم المراجع كإرشادات، ولا تُنفّذ أمثلتها تلقائيًا.
+- [Saizul Amin’s laravel-php-skills](https://github.com/saizul/laravel-php-skills/tree/7424ec98c3c51f1035b7117a32dcd4aef012fa72/skills) supplied the four scripted skills. Their original directories are preserved with a copy of the source license. The agent inspected imports, file access and entry points before running them. The scripts read local files or a synthetic query log and emit results to standard output.
+- [Laravel Boost](https://github.com/laravel/boost/tree/1caa4f209ed16a0d0cee120813db9f9af078c522/.ai/laravel/skill/laravel-best-practices) supplied the code review checklist. The original SKILL.md is retained. Blade rule templates were converted to Markdown so the index works without Boost. Command placeholders were rendered as text. Rules requiring newer framework features were excluded from the recommendations.
+- The audit used synthetic data, an isolated SQLite database and local requests. Dependencies and advisory metadata were retrieved from their registries. No remote application was targeted. The [initial audit revision](https://github.com/MR7PRO/laravel-production-audit/tree/c1f81007d5ae339ace1debb7762590f4ca7d3ad6) preserves the application and tests from the import unchanged.
 
-## إعادة الفحص
+## Repeat the checks
 
-بعد خطوات التشغيل في [README](../README.md)، استخدم Python 3.10 أو أحدث وPHP 8.2. اختر مجلدًا جديدًا حتى تبقى أدلة التسليم الأصلية محفوظة.
+Follow [local setup](../README.md#local-setup) first. Use Python 3.10 or newer with PHP 8.2. Write new results to a separate directory to preserve the original evidence.
 
 ```bash
 python tools/measure.py storage/app/recheck
@@ -28,10 +28,10 @@ composer audit --locked
 npm audit
 ```
 
-تخرج أدوات الفحص الساكن بالرمز 1 عند تجاوز عتبة التنبيهات. يحفظ [مشغّل المراجعة](../tools/review.py) JSON للرمزين 0 و1 ويتوقف عند إخفاق تقني. يُقرأ كل تنبيه في سياقه. تُعاد مهارة المراجعة الخامسة بفتح قواعدها ومقارنة الفرق مع [قائمة المراجعة](evidence/after/review.md). قد تتغير أعداد التنبيهات مع تحديث قواعد البيانات العامة.
+The [review runner](../tools/review.py) accepts scanner status 0 or 1 and saves the JSON for review. Status 1 indicates findings above the configured threshold. Other codes stop the run. Repeat the fifth review by comparing the application diff with the [rule checklist](evidence/after/review.md). Advisory totals can change as registries update.
 
-لإعادة القياس الأصلي استخدم نسخة منفصلة من الالتزام `c1f8100` مع خطوات التثبيت ذاتها واضبط البريد محليًا على log. لإعادة إخفاقات الاختبارات استخدم `1acc588` في نسخة منفصلة، وشغّل اختبارات المنشورات وحدها. لا تُشغّل نسخة البداية على واجهة عامة.
+For the baseline, use a separate local checkout of `c1f8100` with its own lockfiles and the same setup. Explicitly configure log mail and SQLite. For the initial failures use a separate checkout of `1acc588` and run `php artisan test --filter=ChirpTest`. Keep both checkouts local.
 
-## تطبيق منهج المساق
+## Course method
 
-من مرجع Professional Vibe Coding المرفق استُخدمت فكرة إعادة استعمال المهارات من المحاضرة 006، وضبط نطاق التغيير من 012، وتثبيت شروط القياس من 015، وتتبع السبب من 017. بدأ العمل بقراءة مستقلة عن الإصلاح وأُعيدت الاختبارات نفسها بعد التغيير.
+The supplied Professional Vibe Coding notes informed four decisions. Lecture 006 covers reusable skills, 012 limits unrelated changes, 015 informs repeatable measurement and 017 emphasizes root causes. Evidence collection preceded application changes, and the same regression cases ran again afterward.

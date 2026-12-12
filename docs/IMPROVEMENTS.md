@@ -1,41 +1,50 @@
-# سجل التحسينات وقرار الجاهزية
+# Improvements and release decision
 
-**النتيجة** — التطبيق مناسب للتجربة المحلية ومراجعة الواجب. يتوقف الإطلاق الفعلي على تحديث الإطار والتبعيات ثم إعادة الاختبار في بيئة مماثلة للاستضافة.
+**Ready for local assessment. Production release remains on hold.** The application now passes the ownership, verification and feed tests. A supported framework version and another dependency review are still required before deployment.
 
-## ترتيب الإصلاحات
+![Before and after measurements for the same local feed fixture](evidence/comparison.svg)
 
-بدأنا بسلامة بيانات الأشخاص، ثم حدود قراءة البيانات وصحة ترتيبها، ثم قابلية الصيانة. أُضيفت الاختبارات قبل تغيير سلوك التطبيق لتثبيت الدليل.
+The local fixture contained 500 posts by 25 authors. First-page response time and added peak PHP memory are medians of 11 runs. Only 20 posts are displayed on the first page after optimization. The authorization count covers the three reader actions tested. [Measurement method](PERFORMANCE_REPORT.md#measurement-method)
 
-| الأولوية | المشكلة والسبب | الأثر قبل التعديل | ما تغير وكيف تحققنا |
+## Five findings to verify
+
+Follow the failure link in each row, compare the expected behavior in the unchanged test, then check the [final 12-test run](evidence/after/regression.txt). The [application diff](https://github.com/MR7PRO/laravel-production-audit/compare/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2...34a7c43c2ffa17074b6a35e04e3ff5238f381312) isolates the corresponding fixes.
+
+| Priority | Issue and root cause | Before and impact | Fix and verification |
 |---|---|---|---|
-| 1 | S1 الاعتماد على إخفاء الأزرار | قرار الخادم لا يضمن الملكية | تحقق الخادم من الإذن في العمليات الثلاث، ونجحت حالات الرفض وحفظ البيانات. |
-| 1 | S2 مقارنة علاقة المستخدم بكائن من نوع آخر | قرار خاطئ بحق صاحب المنشور | قورنت العلاقة بالمستخدم، ونجح اختبار قرار المالك والقارئ. |
-| 1 | S3 غياب عقد تأكيد البريد | لم يطبق الوسيط الشرط المقصود | أصبح غير المؤكد يتجه للتحقق. أكمل المتصفح التسجيل عبر البريد المحلي. |
-| 1 | T1 وT2 غياب تغطية المنشورات وعزل القاعدة | مرّت الحزمة القديمة رغم فشل حالات أساسية | أضيفت 12 حالة تحوّلت من 7 إخفاقات إلى صفر، وفُرضت قاعدة ذاكرة. |
-| 2 | P1 تحميل كل المنشورات | تنمو تكلفة الصفحة مع السجل | انخفضت العناصر من 500 إلى 20 في الطلب ووسيط الزمن من 43.735 إلى 19.751 مللي ثانية. |
-| 2 | P2 جلب حقول لا تعرضها الصفحة | 8 أعمدة للمؤلف في الذاكرة | أثبت الاختبار أن الحقلين id وname كافيان. |
-| 2 | D1 غياب فهرس لترتيب الصفحة | أظهر EXPLAIN فرزًا مؤقتًا | استُخدم الفهرس الجديد واختفى الفرز المؤقت في SQLite. |
-| 2 | D2 ترتيب يعتمد على الوقت وحده | الترتيب غير مضمون عند تساوي الوقت | أُضيف id للفصل، ونجح اختبار 21 سجلًا على صفحتين. |
-| 3 | C1–C3 قواعد متكررة ودوال غير مستخدمة | احتمال اختلاف السلوك بين الإنشاء والتحديث | مصدر واحد للتحقق، ومسارات ثابتة، واختبارات لحدود الإدخال. |
-| شرط إطلاق | S4 حزم عليها تنبيهات | 106 تنبيهات Composer و19 حزمة npm | هبط العدد إلى 42 و6 على الترتيب. ما زال البند مفتوحًا. |
+| 1 · High | S1 · Ownership was checked in the menu but not consistently on the server. | [Three checks failed](evidence/before/regression.txt#L26). A reader received 200 or 302 instead of 403. | [Editor, update and delete checks](../tests/Feature/ChirpTest.php#L46) now require 403 and verify that the text and record survive. |
+| 1 · High | S2 · The policy compared a user relationship with a post. | [The author was denied](evidence/before/regression.txt#L20). Enforcing that policy unchanged would block legitimate edits. | The [policy](../app/Policies/ChirpPolicy.php#L10) compares the user. [The test](../tests/Feature/ChirpTest.php#L35) checks both users and both abilities. |
+| 1 · High | S3 · The user model did not implement the email verification contract. | [An unverified account received 200](evidence/before/regression.txt#L12) on a protected page. | [Verification checks](../tests/Feature/ChirpTest.php#L27) now require a redirect and zero new posts. The [browser run](evidence/after/browser.txt) confirms access after verification. |
+| 2 · Medium | D2 · Creation time alone left ties unresolved. | [The order assertion failed](evidence/before/regression.txt#L53). Page boundaries were unpredictable for tied timestamps. | Add the ID as a secondary sort key. [The boundary test](../tests/Feature/ChirpTest.php#L116) uses 21 posts sharing one timestamp. |
+| 2 · Medium | P2 · Eager loading fetched every author column. | [Eight columns were loaded](evidence/before/regression.txt#L61), including fields unused by the template. This concerns hydration, not disclosure in HTML. | Select ID and name only. [The projection test](../tests/Feature/ChirpTest.php#L130) checks the fields and two-query budget. |
 
-## دليل التغييرات
+## Other changes
 
-| المحطة | سجل GitHub |
+| Priority | Finding | Outcome |
+|---|---|---|
+| Release blocker | S4 · Outdated dependencies | Composer advisories declined from 106 to 42 and npm affected packages from 19 to 6. The remaining entries need review. |
+| High | T1 and T2 · Coverage and database isolation | The original suite passed even with the five issues above. Twelve new tests now run on an isolated in-memory database. |
+| High | P1 · Unbounded feed | Pagination reduced the number of rendered posts from 500 to 20. Median kernel time fell from 43.735 to 19.751 ms. |
+| Medium | D1 · Sorting used temporary storage | A reversible index migration removed the temporary sort in the [SQLite plan](evidence/after/feed.json). |
+| Medium to low | C1–C3 · Repeated validation and unused stubs | Both write paths share the same validation rules. The registered routes stayed the same. |
+| Low locally | S5 · Debug default | Debugging is off in the example configuration. Registration uses local log mail. |
+
+## Decisions grounded in evidence
+
+- **Rejected N+1 diagnosis.** The feed already loaded authors together. [Before](evidence/before/queries.json) and [after](evidence/after/queries.json) each contain two queries. The time improvement came with smaller pages and a different query plan.
+- **Reviewed scanner output.** The measurement harness adds EXPLAIN to a framework-generated query in memory. The [security assessment](SECURITY_REPORT.md#false-positives-and-limitations) accounts for the remaining signals.
+- **Kept the scope focused.** A full dependency resolution attempt could not find a compatible set under the current framework constraints and security policy. Compatible updates were installed and tested. The major upgrade remains a separate release task.
+
+## Git history
+
+| Stage | Revision |
 |---|---|
-| نسخة التطبيق الأصلية | [fde02a2](https://github.com/MR7PRO/laravel-production-audit/tree/fde02a2359d3085f927e9a8c05cb990857e52a28) |
-| تثبيت المهارات وأدوات القياس | [51d1452](https://github.com/MR7PRO/laravel-production-audit/commit/51d1452e16a3f2c022b8342c272ee3708c7c5997) |
-| نتائج التدقيق قبل الإصلاح | [c1f8100](https://github.com/MR7PRO/laravel-production-audit/commit/c1f81007d5ae339ace1debb7762590f4ca7d3ad6) |
-| اختبارات إعادة إنتاج المشاكل | [1acc588](https://github.com/MR7PRO/laravel-production-audit/commit/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2) |
-| الصلاحيات والبريد | [41a5905](https://github.com/MR7PRO/laravel-production-audit/commit/41a5905cb0eca626a2862eae43ea075b21ce78da) |
-| التحقق المشترك | [e586811](https://github.com/MR7PRO/laravel-production-audit/commit/e5868115f4a9c37c83f1d1ad035244372993c840) |
-| الاستعلام والفهرس | [34a7c43](https://github.com/MR7PRO/laravel-production-audit/commit/34a7c43c2ffa17074b6a35e04e3ff5238f381312) |
-| تحديث الحزم المتوافقة | [b9f2d8a](https://github.com/MR7PRO/laravel-production-audit/commit/b9f2d8a0bb0e26a8d805122e31f0150e6625e824) |
-| إعادة الفحص والمتصفح | [89ad5c0](https://github.com/MR7PRO/laravel-production-audit/commit/89ad5c0c91c2d4514120b1204657dffd1d33c977) |
-
-## قرارات تحتاج تفسيرًا
-
-1. ورد N+1 كمثال في التعليمات. يثبت السجل أن استعلامي القراءة كانا كافيين منذ البداية. قياس حجم الاستجابة والذاكرة أدق هنا من ادعاء توفير استعلامات.
-2. أشارت أداة النص إلى تجميع SQL في أداة القياس. يقتصر ذلك على استعلام أنشأه التطبيق داخل قاعدة ذاكرة معزولة. يشرح [تقرير الأمان](SECURITY_REPORT.md) أسباب استبعاد الإنذارات الأخرى.
-3. الالتزام بـLaravel 10 أبقى المشروع ضمن نطاق المساق. لم يحل التحديث التجريبي الكامل تعارضات الدعم والتنبيهات ضمن القيود الحالية. اقتصر التصحيح على تحديثات متوافقة مع إعادة بناء الأصول وتشغيل الاختبارات. لم يُعطّل منع تثبيت الإصدارات المتأثرة.
-4. يُراجع الطالب الأدلة بنفسه قبل التسليم. يمكن تتبع S1 وS2 وS3 وP2 وD2 من [الإخفاقات](evidence/before/regression.txt) إلى [الاختبارات](../tests/Feature/ChirpTest.php) ثم [النتيجة](evidence/after/regression.txt). المراجعة المنفّذة هنا بمساعدة Codex، ولم تُنسب مراجعة بشرية للطالب.
+| Original app snapshot | [fde02a2](https://github.com/MR7PRO/laravel-production-audit/tree/fde02a2359d3085f927e9a8c05cb990857e52a28) |
+| Skills and measurement tools | [51d1452](https://github.com/MR7PRO/laravel-production-audit/commit/51d1452e16a3f2c022b8342c272ee3708c7c5997) |
+| Read-only audit | [c1f8100](https://github.com/MR7PRO/laravel-production-audit/commit/c1f81007d5ae339ace1debb7762590f4ca7d3ad6) |
+| Failing tests on the original application | [1acc588](https://github.com/MR7PRO/laravel-production-audit/commit/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2) |
+| Ownership and email verification | [41a5905](https://github.com/MR7PRO/laravel-production-audit/commit/41a5905cb0eca626a2862eae43ea075b21ce78da) |
+| Shared validation | [e586811](https://github.com/MR7PRO/laravel-production-audit/commit/e5868115f4a9c37c83f1d1ad035244372993c840) |
+| Feed ordering, pagination and index | [34a7c43](https://github.com/MR7PRO/laravel-production-audit/commit/34a7c43c2ffa17074b6a35e04e3ff5238f381312) |
+| Compatible package updates | [b9f2d8a](https://github.com/MR7PRO/laravel-production-audit/commit/b9f2d8a0bb0e26a8d805122e31f0150e6625e824) |
+| Final checks and browser evidence | [89ad5c0](https://github.com/MR7PRO/laravel-production-audit/commit/89ad5c0c91c2d4514120b1204657dffd1d33c977) |

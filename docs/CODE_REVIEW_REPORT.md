@@ -1,23 +1,22 @@
-# مراجعة الكود والمعمارية
+# Code review and architecture
 
-تتبّعنا الطلب من المسار إلى قرار الصلاحية والتحقق من البيانات ثم Eloquent وBlade. استُخدمت قواعد Laravel Boost مع فحص توافقها مع الإصدار 10.43.0 في المشروع.
+The review followed a request from routing through authorization, validation, Eloquent and Blade. The Laravel Boost checklist was applied to the project’s installed Laravel 10.43.0 APIs.
 
-| المشكلة | الملف والسطر الأصلي | الخطورة | التصحيح |
+| Issue | File & Line | Severity | Suggested Solution |
 |---|---|---|---|
-| C1 تكرار شروط الرسالة | app/Http/Controllers/ChirpController.php 35–37، 68–70 | متوسطة | نقل القواعد إلى ChirpRequest واستخدام validated في العمليتين. |
-| C2 دوال بلا تنفيذ أو مسار | app/Http/Controllers/ChirpController.php 25، 48 وroutes/web.php 43–47 | منخفضة | حذف create وshow غير المربوطتين. بقيت العمليات الخمس نفسها. |
-| C3 دوال سياسة تعلن إرجاع bool بلا قيمة | app/Policies/ChirpPolicy.php 14، 22، 30، 55، 63 | متوسطة | حذف القوالب غير المستعملة بعد مراجعة مواقع الاستخدام، وحصر القرار في تعديل المنشور وحذفه. |
-| S2 تكرار قرار الملكية في الواجهة والسياسة | resources/views/chirps/index.blade.php 57 وapp/Policies/ChirpPolicy.php 40، 49 | عالية | ربط قائمة المالك بقرار update ومشاركة القرار مع delete على الخادم. |
+| C1 · Duplicate message validation | `app/Http/Controllers/ChirpController.php:35–37,68–70` | Medium | Put both operations through ChirpRequest and persist validated fields only. |
+| C2 · Empty controller actions without routes | `app/Http/Controllers/ChirpController.php:25,48`, `routes/web.php:43–47` | Low | Remove the unused create and show stubs. Preserve all five registered operations. |
+| C3 · Empty policy methods promise a Boolean return value | `app/Policies/ChirpPolicy.php:14,22,30,55,63` | Medium | Remove the unreferenced stubs after checking callers. Keep update and delete decisions explicit. |
+| S2 · The template and policy use different ownership rules | `resources/views/chirps/index.blade.php:57`, `app/Policies/ChirpPolicy.php:40,49` | High | Delegate the author menu and server checks to the same policy. |
 
-## توزيع المسؤوليات بعد التعديل
+## Design decisions
 
-- يحدّد [المسار](../routes/web.php#L43) شرطَي الدخول والتحقق من البريد. لا يحتاج إنشاء منشور جديد إلى سجل سابق، ويُنشأ من علاقة المستخدم الحالي.
-- يفحص [ChirpRequest](../app/Http/Requests/ChirpRequest.php) الإذن عند التحديث قبل فحص البيانات، ويطبّق قاعدة الرسالة نفسها عند الإنشاء والحفظ. يتطلب النص قيمة غير فارغة وحدًا أقصى 255 محرفًا.
-- تتولى [السياسة](../app/Policies/ChirpPolicy.php) المقارنة مع المؤلف. يفرض [المتحكم](../app/Http/Controllers/ChirpController.php) الإذن عند فتح المحرر والحذف، ثم ينسّق القراءة والكتابة والاستجابة.
-- تستقبل [الواجهة](../resources/views/chirps/index.blade.php) البيانات المحمّلة مسبقًا. إذا اختلفت صلاحيات الحذف والتعديل مستقبلًا فيجب فصل شرطي ظهورهما.
+**Single responsibility.** The [routes](../routes/web.php#L43) require an authenticated, verified account. The [request](../app/Http/Requests/ChirpRequest.php#L9) authorizes an update before validating its contents. Creating a new message assigns the author from the authenticated relationship. Both actions accept the same nonempty string of at most 255 characters.
 
-يعالج هذا التقسيم مبدأ المسؤولية الواحدة وتكرار القواعد. لم تظهر حاجة إلى طبقة مستودعات أو خدمات جديدة لعمليات بهذا الحجم. بقيت بنية MVC والواجهات ومسارات الحساب الأساسية.
+**One ownership rule.** The [policy](../app/Policies/ChirpPolicy.php) compares the author relationship to the user. Deletion delegates to the same decision. The [controller](../app/Http/Controllers/ChirpController.php) checks the editor and deletion permissions, then coordinates persistence and rendering. The [view](../resources/views/chirps/index.blade.php#L57) shows the menu to the author. If permissions diverge later, the two actions will need separate menu checks.
 
-## التحقق
+**Scope and SOLID.** Separating validation and ownership from HTTP coordination addresses the single-responsibility principle. Laravel’s existing Form Request and policy interfaces provide the extension points. There was no second persistence implementation or workflow to justify a repository or service layer. The original MVC structure and resource routes remain intact.
 
-طابقت قائمة المسارات العمليات الخمس. نجح [فحص التنسيق](evidence/after/pint.txt) على سبعة ملفات PHP معدّلة. توثّق [مراجعة البداية](evidence/before/review.md) و[المراجعة الثانية](evidence/after/review.md) تطبيق القواعد. لم يُجرَ تحليل شامل باستخدام PHPStan.
+## Verification
+
+All five routes remain registered. [Pint](evidence/after/pint.txt) passed on seven changed application, migration and test files. The [first review](evidence/before/review.md) records observations before editing. The [second review](evidence/after/review.md) maps the changed lines to the relevant rules. This scope did not include a full PHPStan analysis.

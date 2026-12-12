@@ -1,44 +1,44 @@
-# الأمان وصلاحيات المنشورات
+# Security audit
 
-**قرار الإطلاق مؤجّل.** نجحت اختبارات الملكية والتحقق من البريد في النسخة المحلية. ما زالت التبعيات تتطلب ترقية ومراجعة قبل استخدام بيانات حقيقية.
+**Release decision: hold.** The local tests now enforce authorship and email verification. The dependency review still identifies release blockers.
 
-## النتائج حسب الأولوية
+## Findings
 
-أرقام الأسطر تشير إلى [نسخة البداية](https://github.com/MR7PRO/laravel-production-audit/tree/fde02a2359d3085f927e9a8c05cb990857e52a28). شملت المراجعة مسارات المنشورات ومكوّنات الحساب المرتبطة بها. تقدير الخطورة مبني على أثر الخطأ في هذا التطبيق.
+Locations refer to the [original application](https://github.com/MR7PRO/laravel-production-audit/tree/fde02a2359d3085f927e9a8c05cb990857e52a28). Severity reflects the impact on this application. The automated scanner uses a separate scale.
 
-| المشكلة | الملف والسطر | الخطورة | الحل المقترح وحالته |
+| Issue | File & Line | Severity | Suggested Solution |
 |---|---|---|---|
-| S1 غياب فرض الملكية عند فتح المحرر والحفظ والحذف | app/Http/Controllers/ChirpController.php 56، 66، 81 | عالية | فُرضت السياسة على الخادم قبل العملية وجرت مواءمة قائمة المالك معها. |
-| S2 قرار السياسة يرفض المالك نفسه | app/Policies/ChirpPolicy.php 40، 49 | عالية | صُححت مقارنة المؤلف بالمستخدم الحالي، واستُخدم القرار نفسه للحذف. |
-| S3 المستخدم غير المؤكد يصل إلى صفحة تتطلب التحقق | app/Models/User.php 5 و12، routes/web.php 47 | عالية | طُبّق MustVerifyEmail وجرى اختبار الإشعار محليًا. |
-| S4 تنبيهات على حزم قديمة | composer.json 8–24 وpackage.json 7–17، وملفا القفل | عالية للإطلاق | حُدثت الحزم المتوافقة جزئيًا. تبقى ترقية رئيسية. |
-| S5 تفعيل التصحيح في القالب | .env.example 4 | منخفضة محليًا | أصبح الافتراضي false. لا يثبت القالب إعداد أي خادم آخر. |
+| S1 · Missing ownership checks on edit, update and delete | `app/Http/Controllers/ChirpController.php:56,66,81` | High | Apply the author policy on the server for all three operations. Use the same rule to display the menu. |
+| S2 · The policy rejects the rightful author | `app/Policies/ChirpPolicy.php:40,49` | High | Compare the author relationship with the current user. Reuse the decision for deletion. |
+| S3 · The verified route accepts an unverified account | `app/Models/User.php:5,12`, `routes/web.php:47` | High | Implement the email verification contract and verify the signed-link flow. |
+| S4 · Dependency advisories remain open | `composer.json:8–22`, `package.json:7–17` and both lockfiles | High | Apply compatible updates now. Upgrade the framework and build dependencies before release. |
+| S5 · The example environment enables debug output | `.env.example:4` | Low locally | Default to disabled debug output. Check the deployment environment independently. |
 
-## التحقق من السبب والأثر
+## Validation and impact
 
-- **S1** كانت الواجهة تقرّر ظهور الأزرار. يجب أن يتحقق الخادم أيضًا من المالك. أظهرت اختبارات الحسابين اختلاف النتائج عن عقد الرفض المتوقع، ثم أعادت العمليات الثلاث 403 لغير المالك وظل السجل كما هو. انظر [الاختبارات](../tests/Feature/ChirpTest.php#L46) و[النتائج الأولية](evidence/before/regression.txt).
-- **S2** قورنت علاقة من نوع مستخدم بكائن منشور. ربط السياسة القديمة بالمسارات وحده كان سيمنع المالك أيضًا. يثبت [اختبار القرار](../tests/Feature/ChirpTest.php#L35) السماح للمالك ورفض القارئ، ويتحقق اختبار CRUD من المسار الكامل.
-- **S3** يفحص وسيط Laravel عقد التحقق على النموذج. كان العقد غائبًا رغم وجود الوسيط. تأكدنا من تحويل غير المؤكد إلى صفحة التحقق ومن إتاحة الصفحة بعد فتح رابط محلي موقّع. يشمل التغيير لوحة التحكم أيضًا لأنها تستخدم الوسيط نفسه. يحتاج الحساب القديم غير المؤكد إلى إكمال التحقق.
-- **S4** سجّل فحص Composer مع تبعيات التطوير 106 تنبيهات على 17 حزمة ثم 42 على 3 حزم، منها 38 للإطار و3 لـCarbon وواحد لـPint. سجّل npm عدد 19 حزمة متأثرة ثم 6 منها واحدة مرتفعة و5 متوسطة. هذه أعداد من مصدرين مختلفين، ولا يُستنتج منها عدد عيوب قابلة للاستغلال في التطبيق. راجع [قبل](evidence/before/dependencies.json) و[بعد](evidence/after/dependencies.json).
-- **S5** استُخدم ملف محلي للتجربة وضُبط التصحيح على false. لا يُرفع ملف البيئة. يُستخدم البريد من نوع log فقط في التجربة، لأن ملف السجل يحتوي روابط تحقق خاصة.
+- **S1.** The template hid the controls from readers, but the controller did not enforce the same rule. The [first run](evidence/before/regression.txt) returned 200 or 302 where the tests expected 403. The [same tests](../tests/Feature/ChirpTest.php#L46) now check rejection, unchanged text and continued existence of the record. The original redirects alone do not establish what was persisted.
+- **S2.** The relationship expected a user and received a post. Enabling that policy unchanged would have blocked the author too. The [policy test](../tests/Feature/ChirpTest.php#L35) checks both decisions for two users. The [CRUD test](../tests/Feature/ChirpTest.php#L67) exercises the owner’s full workflow.
+- **S3.** Laravel checks the verification contract on the model. The middleware was present while the contract was missing. An unverified user now reaches the verification notice. A local browser followed a signed link and reached the dashboard. Previously unverified accounts must verify their email to reach either protected page.
+- **S4.** Composer advisories including development packages fell from **106 across 17 packages to 42 across 3**. The remaining entries concern Laravel Framework (38), Carbon (3) and Pint (1). npm reported **19 affected packages before and 6 after**, with one high and five moderate entries remaining. These counts use different units. Neither count establishes how many issues are reachable in the application. See the [before](evidence/before/dependencies.json) and [after](evidence/after/dependencies.json) inventories.
+- **S5.** The example now disables debugging. Local registration uses log mail. The generated log contains private verification links and must stay out of Git. A deployed instance needs a proper mail transport.
 
-## فحص الضوابط الأخرى
+## Other controls
 
-| المجال | ما فُحص | النتيجة وحدودها |
+| Area | Evidence | Conclusion and limits |
 |---|---|---|
-| SQL Injection | استعلامات Eloquent في [المتحكم](../app/Http/Controllers/ChirpController.php) و[سجل SQL](evidence/after/queries.json) | الحقول والترتيب محددان في الكود، ولا تُبنى تعبيرات SQL من نص المنشور. |
-| XSS | index.blade.php 105 وedit.blade.php 9 | استُخدم إخراج Blade المعتاد. تحقق الاختبار من عرض وسوم تنسيق بسيطة كنص. |
-| CSRF | app/Http/Kernel.php 37 وVerifyCsrfToken.php ونماذج الإضافة والتعديل والحذف | الوسيط مفعّل ولا يوجد استثناء للمنشورات. نجحت النماذج الفعلية في المتصفح. PHPUnit وحده لا يثبت رفض رمز مفقود. |
-| Mass assignment | app/Models/Chirp.php 13–15 وChirpRequest.php 16–19 | الحقل المقبول message فقط. أكد الاختبار أن المؤلف يبقى صاحب الجلسة عند ورود حقل إضافي. |
+| SQL injection | [Controller](../app/Http/Controllers/ChirpController.php#L12) and [recorded SQL](evidence/after/queries.json) | Eloquent constructs the feed query. The application fixes the selected columns and sort order. Message text does not build SQL expressions in this path. |
+| XSS | [Feed](../resources/views/chirps/index.blade.php#L105), [editor](../resources/views/chirps/edit.blade.php#L9) | Blade escapes message text. A feature test checked that ordinary HTML formatting appears as text. |
+| CSRF | [Web middleware](../app/Http/Kernel.php#L37), [exceptions](../app/Http/Middleware/VerifyCsrfToken.php) and the three forms | Forms include CSRF tokens and the routes have no exemption. The browser accepted valid forms. The PHPUnit checks alone do not establish rejection of missing tokens. |
+| Mass assignment | [Model](../app/Models/Chirp.php#L13) and [request](../app/Http/Requests/ChirpRequest.php#L16) | Only the message is accepted. The authenticated relationship assigns the author even when the request includes an extra owner field. |
 
-## مراجعة التنبيهات الآلية
+## False positives and limitations
 
-أبلغت [الأداة أولًا](evidence/before/laravel-security-review.json) عن 16 إشارة، ثم [أبلغت مجددًا](evidence/after/laravel-security-review.json) عن 11. اختفت أربع إشارات تخص المتحكم وإشارة التصحيح. إنشاء منشور مرتبط بالمستخدم الحالي لم يحتج سياسة ملكية لسجل سابق. كما أن الأداة تتجاوز بعض الدوال التي تستقبل FormRequest، لذلك استند قرار الحفظ إلى اختبار السلوك.
+The static review returned [16 signals before](evidence/before/laravel-security-review.json) and [11 after](evidence/after/laravel-security-review.json). Four controller flags and one debug flag disappeared. Creating a post needs no existing record ownership check. The scanner also skips certain Form Request signatures, so behavioral tests carry more weight than the count.
 
-| التنبيهات المتبقية | التفسير |
+| Remaining signals | Assessment |
 |---|---|
-| 1 في tools/measure.php 59 | أضيف EXPLAIN إلى استعلام ولّده Eloquent داخل أداة قياس ذات بيانات ثابتة في الذاكرة. لا يتلقى السطر طلبًا خارجيًا. صُنّف إنذارًا كاذبًا في هذا السياق. |
-| 7 في Auth و2 في Profile | التعامل مع التسجيل واستعادة كلمة المرور والجلسة والحساب الحالي موزع بين وسطاء المسارات وإجراءات Laravel. لا يوجد منشور لطرف آخر في هذه الدوال. غياب استدعاء سياسة محلية وحده لا يثبت عيبًا. |
-| 1 في components/text-input.blade.php 3 | التعبير يدمج خصائص مكوّن Laravel. لا يطبع رسالة المنشور. لم تثبت مشكلة عرض من هذا التنبيه، وتبقى مراجعة أي خصائص جديدة مطلوبة. |
+| One SQL signal at `tools/measure.php:59` | False positive in this harness. The prefix adds EXPLAIN to Eloquent’s own query in an isolated, in-memory fixture. It receives no remote input. |
+| Seven Auth and two Profile signals | These actions use route middleware, account-specific framework flows or the signed-in user. The absence of an inline policy call does not establish an ownership defect. |
+| One output signal at `resources/views/components/text-input.blade.php:3` | The component merges a Laravel attribute bag. It does not print the post body. No message-rendering defect was established by this signal. |
 
-قبل الإطلاق يجب الانتقال إلى إصدار مدعوم وفق [سياسة دعم Laravel](https://laravel.com/docs/10.x/releases#support-policy)، وتحديث حزم البناء واختبارها، ثم إعادة فحوص التبعيات وضبط البريد الحقيقي وحماية السجلات. لم يُختبر أي خادم عام.
+**Before deployment**, move to a [supported Laravel release](https://laravel.com/docs/10.x/releases#support-policy), update build dependencies, repeat both dependency audits, configure real mail delivery and review log access. No public host was tested.

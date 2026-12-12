@@ -1,40 +1,46 @@
-# Chirper | تدقيق مشروع Laravel وتحسينه
+# Chirper · Laravel production readiness audit
 
-**تطوير الويب 3 · أيهم أيمن إسماعيل الهور · 12 ديسمبر 2026**
+**Ayham Ayman Ismail Al-Hour** · Gaza, Palestine · Web Development 3 · 12 December 2026
 
-مشروع منشورات قصيرة بني على [Chirper للمطور Marcus Rangel](https://github.com/marcusvbrangel/chirper/tree/6f6819add5d2aeb07f40950db5fba4e6be34e2c5) بترخيص [MIT](LICENSE). اخترته لأنه يجمع تسجيل الدخول وسياسات الملكية وواجهات Blade وعلاقة مستخدم بعدة منشورات وعمليات الإنشاء والقراءة والتعديل والحذف. حُفظت [نسخة البداية](https://github.com/MR7PRO/laravel-production-audit/tree/fde02a2359d3085f927e9a8c05cb990857e52a28) قبل الإصلاح، واستُبعد ملف GitHub Actions الأصلي حتى لا يعمل تلقائيًا في المستودع الجديد.
+> يعطيك العافية دكتور، تحيّة من غزة. أكتر إشي لفت نظري إنّه الصفحة صارت أسرع مع إنّه عدد الاستعلامات ضلّ اثنين. الفرق كان بكمّية البيانات اللي بتنعرض بأول صفحة، وعشان هيك حطّيت القياسات قبل التعديل وبعده جنب بعض.
 
-**القرار الهندسي** — اجتاز التطبيق اختبارات التشغيل المحلي. يتطلب الإطلاق ترقية Laravel 10 المنتهي الدعم ومعالجة تنبيهات الحزم المتبقية. اقرأ [سجل التحسينات والأولويات](docs/IMPROVEMENTS.md) و[مقارنة الكود](https://github.com/MR7PRO/laravel-production-audit/compare/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2...34a7c43c2ffa17074b6a35e04e3ff5238f381312).
+**Local assessment passed. Production release is on hold.** All 37 tests passed with 121 assertions, including 12 new post tests. The remaining dependency advisories and Laravel 10 support status require a separate upgrade before deployment.
 
-| المؤشر | قبل الإصلاح | بعد الإصلاح |
-|---|---:|---:|
-| نجاح اختبارات المنشورات نفسها | 5 من 12 | 12 من 12 |
-| وسيط معالجة الصفحة الأولى | 43.735 ms | 19.751 ms |
-| ارتفاع ذروة ذاكرة PHP فوق بداية الطلب | 4,971,056 بايت | 2,811,120 بايت |
-| المنشورات المعروضة من أصل 500 | 500 | 20 مع تنقّل |
-| عدد استعلامات الصفحة | 2 | 2 |
-| تنبيهات Composer بما فيها التطوير | 106 | 42 |
-| حزم npm المتأثرة | 19 | 6 |
+[Review five verified findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [Browse the audit history](https://github.com/MR7PRO/laravel-production-audit/commits/main/) · [Run locally](#local-setup)
 
-**نجحت الحزمة الكاملة في 37 اختبارًا و121 تحققًا**، وتكررت النتيجة من نسخة جديدة. يعرض [تقرير الأداء](docs/PERFORMANCE_REPORT.md) ظروف القياس وحدوده.
+## Project selection
 
-## ملفات التسليم
+[Marcus Rangel’s Chirper](https://github.com/marcusvbrangel/chirper/tree/6f6819add5d2aeb07f40950db5fba4e6be34e2c5) is an existing [MIT-licensed](LICENSE) Laravel 10 application. It has working Blade views, authentication, an author policy, multiple controllers, User and Chirp models, Eloquent relationships and create, read, update and delete operations. The [imported baseline](https://github.com/MR7PRO/laravel-production-audit/tree/fde02a2359d3085f927e9a8c05cb990857e52a28) excludes the upstream GitHub Actions workflow to avoid automatically running it in a different repository.
 
-| التقرير | ما يثبته |
+Codex assisted with the five skills, code review, tests, fixes and documentation. The audit used isolated local databases and synthetic accounts. No public application was deployed or load-tested.
+
+## Deliverables
+
+| Assignment task | Where to review it |
 |---|---|
-| [SECURITY_REPORT.md](docs/SECURITY_REPORT.md) | صلاحيات المالك والبريد والتحقق من التنبيهات الكاذبة والمخاطر المتبقية |
-| [PERFORMANCE_REPORT.md](docs/PERFORMANCE_REPORT.md) | الزمن والذاكرة والتخزين المؤقت وعينات القياس |
-| [DATABASE_REPORT.md](docs/DATABASE_REPORT.md) | استعلامات Eloquent وخطة SQLite والفهرس القابل للتراجع |
-| [CODE_REVIEW_REPORT.md](docs/CODE_REVIEW_REPORT.md) | حدود المسؤوليات وتوحيد التحقق |
-| [TESTING_REPORT.md](docs/TESTING_REPORT.md) | اختبارات الحالات الوظيفية والحدود وتجربة المتصفح |
-| [IMPROVEMENTS.md](docs/IMPROVEMENTS.md) | أسباب المشاكل وأولوياتها ونتائج الإصلاح وروابط الالتزامات |
-| [SKILLS.md](docs/SKILLS.md) | مصادر المهارات الخمس وتطبيقها في Codex وإعادة الفحص |
+| 1 · Project Selection & Setup | [Local setup](#local-setup), [browser results](docs/evidence/after/browser.txt) and [screenshot](docs/evidence/after/feed.png) |
+| 2 · AI Agent & Skills Setup | [Five installed skills](.claude/skills) and [source revisions and instructions](docs/SKILLS.md) |
+| 3 · Project Auditing | [Security](docs/SECURITY_REPORT.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Database](docs/DATABASE_REPORT.md) · [Code review](docs/CODE_REVIEW_REPORT.md) · [Testing](docs/TESTING_REPORT.md) |
+| 4 · Validation & Critical Thinking | [Priority, causes, impact and five testable findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [False positives](docs/SECURITY_REPORT.md#false-positives-and-limitations) |
+| 5 · Fixing & Optimization | [Improvements and Git revisions](docs/IMPROVEMENTS.md) · [Before](docs/evidence/before) · [After](docs/evidence/after) |
 
-[القياسات الأولى](docs/evidence/before) · [نتائج إعادة الفحص](docs/evidence/after) · [الاختبارات الجديدة](tests/Feature/ChirpTest.php) · [المهارات المثبتة](.claude/skills)
+## Results
 
-## التشغيل المحلي
+| Metric | Before | After |
+|---|---:|---:|
+| Same 12 post tests passing | 5 | 12 |
+| Median first-page kernel time | 43.735 ms | 19.751 ms |
+| Median added peak PHP memory | 4,971,056 bytes | 2,811,120 bytes |
+| Posts rendered on page one out of 500 | 500 | 20 with navigation |
+| SQL queries for the feed | 2 | 2 |
+| Composer advisories including development packages | 106 | 42 |
+| Affected npm packages | 19 | 6 |
 
-التجربة موثقة على PHP 8.2.32 وComposer 2 وNode.js 24 وnpm 11. يلزم تفعيل PDO SQLite وSQLite3 وmbstring وXML وDOM وOpenSSL وإضافات Laravel المعتادة. يتطلب التثبيت اتصالًا بمستودعات الحزم. أوامر إعداد البيئة التالية مخصّصة لنسخة جديدة فقط.
+The [benchmark](docs/PERFORMANCE_REPORT.md#measurement-method) measures one local HTTP kernel request. The full suite passed again from a fresh GitHub checkout.
+
+## Local setup
+
+Tested with PHP 8.2.32, Composer 2, Node.js 24 and npm 11. Enable PDO SQLite, SQLite3, mbstring, XML, DOM, OpenSSL and the usual Laravel extensions. Use a fresh checkout. The first two PHP commands create a new environment file and select a local SQLite file.
 
 ```bash
 git clone https://github.com/MR7PRO/laravel-production-audit.git
@@ -50,13 +56,9 @@ php artisan test
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-1. افتح [صفحة التسجيل المحلية](http://127.0.0.1:8000/register) بحساب تجريبي. يستخدم القالب MAIL_MAILER=log.
-2. افتح أحدث رابط تحقق في `storage/logs/laravel.log` على الجهاز نفسه. لا تشارك الرابط أو ملف البيئة أو السجل.
-3. اختر **Chirps**، واكتب رسالة ثم عدّلها واحذفها من قائمة النقاط. لا توجد بيانات دخول ثابتة.
-4. لإعادة الاختبارات فقط، استخدم `php artisan test --filter=ChirpTest`. عند وجود إعدادات مخبأة في نسخة التطوير نفّذ `php artisan config:clear` أولًا.
+1. Open [local registration](http://127.0.0.1:8000/register) with a synthetic account. The example uses log mail.
+2. Open the latest verification link in `storage/logs/laravel.log` on the same machine. Keep the link, environment file and logs private.
+3. Select **Chirps**, create a message, then edit and delete it through the author menu. There are no shared credentials.
+4. Run `php artisan test --filter=ChirpTest` for the focused suite. If local configuration was cached, run `php artisan config:clear` before testing.
 
-![لقطة فعلية من النسخة المحلية ببيانات تجريبية](docs/evidence/after/feed.png)
-
-## حدود العمل
-
-استخدم Codex خمس مهارات جاهزة، وفصل جمع الأدلة عن تعديل التطبيق. استُعملت بيانات اصطناعية وطلبات محلية. لم يُنشر التطبيق على خادم عام ولم تُجر اختبارات ضغط أو فحوص لخدمة خارجية. لا يشمل المستودع ملفات البيئة أو قاعدة البيانات المحلية أو مجلدات تبعيات التشغيل.
+![Local Chromium session with a synthetic Arabic message](docs/evidence/after/feed.png)

@@ -1,33 +1,35 @@
-# أداء صفحة المنشورات
+# Performance audit
 
-**انخفض وسيط زمن معالجة الصفحة الأولى محليًا بنسبة 54.84%** عند عرض أحدث 20 منشورًا من أصل 500. يتطلب تصفح الباقي طلبات إضافية. لا تصف النتيجة زمن تحميل السجل الكامل أو زمن الشبكة.
+**The median time to produce the first feed page fell by 54.84%.** A visitor now receives the newest 20 posts and navigation links. Reading all 500 posts requires additional requests.
 
-| المشكلة | الملف والسطر الأصلي | الخطورة | الحل |
+| Issue | File & Line | Severity | Suggested Solution |
 |---|---|---|---|
-| P1 نمو العمل والذاكرة مع جميع المنشورات | app/Http/Controllers/ChirpController.php 18، resources/views/chirps/index.blade.php 29 | عالية | simplePaginate يعرض 20 عنصرًا وروابط للسابق والتالي. |
-| P2 تحميل بيانات مؤلف لا تستخدمها الواجهة | app/Http/Controllers/ChirpController.php 18، resources/views/chirps/index.blade.php 45 و57 | متوسطة | جلب id وname فقط، والتحقق من الأعمدة باختبار. |
+| P1 · Work per request grows with all stored posts | `app/Http/Controllers/ChirpController.php:18`, `resources/views/chirps/index.blade.php:29` | High | Use simple pagination and render 20 posts per page. |
+| P2 · Author records include unused fields | `app/Http/Controllers/ChirpController.php:18`, `resources/views/chirps/index.blade.php:45,57` | Medium | Eager-load only the author ID and name. Verify the projection in a feature test. |
 
-## القياسات
+## Before vs. after optimization
 
-| وسيط 11 عينة | الأصل | بعد تعديل التطبيق وقبل تحديث حزم PHP | النسخة النهائية |
+| Median of 11 runs | Original | App fixes before PHP package updates | Final |
 |---|---:|---:|---:|
-| زمن المعالجة بالمللي ثانية | 43.735 | 19.422 | 19.751 |
-| زيادة ذروة ذاكرة PHP بالبايت | 4,971,056 | 2,811,952 | 2,811,120 |
-| حجم HTML بالبايت | 613,915 | 35,623 | 35,627 |
-| عناصر ظاهرة | 500 | 20 | 20 |
-| عدد استعلامات الصفحة | 2 | 2 | 2 |
+| Kernel response time (ms) | 43.735 | 19.422 | 19.751 |
+| Added peak PHP memory (bytes) | 4,971,056 | 2,811,952 | 2,811,120 |
+| HTML size (bytes) | 613,915 | 35,623 | 35,627 |
+| Posts rendered | 500 | 20 | 20 |
+| SQL queries | 2 | 2 | 2 |
 
-انخفضت زيادة ذروة الذاكرة 43.45% وحجم HTML بنسبة 94.20%. بقي عدد الاستعلامات ثابتًا. كانت تكلفة بناء مئات النماذج وعناصر Blade هي موضع التحسين. لا تعزل التجربة حصة الفهرس من أثر تقليل عدد العناصر.
+[Original samples](evidence/before/feed.json) · [Intermediate samples](evidence/controlled/feed.json) · [Final samples](evidence/after/feed.json)
 
-## كيف قسنا
+Added peak memory fell by **43.45%** and HTML size by **94.20%**. Reducing the number of hydrated models and rendered rows changed the work per request. The experiment cannot attribute the full gain to any one change, such as the index. The number of SQL statements stayed at two.
 
-1. تشغّل [أداة القياس](../tools/measure.py) عملية PHP جديدة لكل عينة، وتستبعد أول طلب لتدفئة ملفات Blade. استُخدمت SQLite 3.46.1 وPHP 8.2.32.
-2. تُنشئ [عينة التطبيق](../tools/measure.php) 25 مستخدمًا وهميًا و500 منشور. الرسائل والطوابع الزمنية وتوزيع المؤلفين ثابتة، والأسماء مولّدة وقد تغيّر حجم الصفحة قليلًا.
-3. يبدأ التوقيت بعد التهيئة وتسجيل المستخدم محليًا وينتهي عند عودة استجابة HTTP Kernel. تُحسب زيادة الذروة فوق الذاكرة المستخدمة قبل الطلب. لا تشمل القياسات إعداد القاعدة أو تنزيل CSS وJavaScript أو زمن عرض المتصفح.
-4. يُفحص نجاح الاستجابة ووجود أحدث رسالة. يُطبّق EXPLAIN خارج التوقيت. تقارن العينات الطلب نفسه ولا يوجد تزامن أو ضغط على خادم.
+## Measurement method
 
-[البيانات الأصلية](evidence/before/feed.json) · [العينة الوسيطة](evidence/controlled/feed.json) · [البيانات النهائية](evidence/after/feed.json)
+1. The [runner](../tools/measure.py) discarded one warm-up request for compiled Blade views, then started a separate PHP process for each sample. The environment used PHP 8.2.32 and SQLite 3.46.1.
+2. The [fixture](../tools/measure.php) created 25 synthetic authors and 500 posts. Messages, timestamps and author distribution were fixed. Generated names can change the response size slightly.
+3. Timing started after application setup and authentication and ended when the HTTP kernel returned the response. Peak memory is the increase above the pre-request PHP allocation. Database setup, asset downloads, browser rendering and network latency are excluded.
+4. The harness checked HTTP 200 and the newest message. It ran EXPLAIN outside the timing window. Each sample was a single local request.
 
-## التخزين المؤقت
+## Caching and resource consumption
 
-لم يسجل الفحص الساكن [قبل](evidence/before/laravel-performance.json) أو [بعد](evidence/after/laravel-performance.json) تنبيهًا في وضع التطوير. لم يلتقط تحميل القائمة غير المحدودة، وكشفه القياس. لا نخزّن صفحة مشتركة فيها حالة الجلسة وأزرار المالك. قبل الإطلاق تُختبر مخابئ الإعدادات والعروض وOPcache على بيئة مماثلة للاستضافة. لم تُقَس PHP-FPM أو قدرة تحمّل الطلبات المتزامنة هنا.
+The static configuration audit returned zero findings in local mode [before](evidence/before/laravel-performance.json) and [after](evidence/after/laravel-performance.json). It missed the unbounded feed. Measurement and code review exposed the cost.
+
+A shared page cache could mix user-specific controls and session state. Pagination addresses the immediate cost without caching personalized HTML. Before release, measure configuration and view caches, OPcache and PHP-FPM behavior in a representative environment. The local sample cannot predict concurrent throughput.

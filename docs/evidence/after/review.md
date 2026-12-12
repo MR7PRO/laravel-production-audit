@@ -1,14 +1,14 @@
-# المراجعة الثانية وفق Laravel Boost
+# Follow-up Laravel Boost review
 
-راجع Codex الفرق مقابل الشيفرة الأصلية بعد الإصلاح. هذه مراجعة للقواعد المنطبقة على Laravel 10 وتُقرأ مع الأرقام الفعلية في هذا المجلد.
+English rendering of the [original follow-up](https://github.com/MR7PRO/laravel-production-audit/blob/89ad5c0c91c2d4514120b1204657dffd1d33c977/docs/evidence/after/review.md). Codex reviewed the changes against the Laravel 10 project and the applicable rules in [laravel-best-practices](../../../.claude/skills/laravel-best-practices/rules).
 
-| القاعدة داخل laravel-best-practices/rules | دليل المراجعة | النتيجة |
+| Rules | Evidence | Result |
 |---|---|---|
-| security.md وrouting.md | ChirpController 31 و45، ChirpRequest 9–14 وChirpPolicy 10–17 | يتبع محرر المنشور والحفظ والحذف قرار المالك. اجتازت اختبارات الحسابين. |
-| validation.md وarchitecture.md | ChirpRequest 16–19 وChirpController 22–40 | مصدر واحد للقواعد، تُمرَّر البيانات المتحقق منها فقط، ويظل تحديد المالك في الخادم. |
-| db-performance.md وeloquent.md | queries.json واختبار الحقول | استعلامان لمجموعة مؤلفين، مع حقلين للمؤلف. |
-| advanced-queries.md وmigrations.md | feed.json وملف الفهرس الجديد | ترتيب ثابت في العينة، واختفى الفرز المؤقت. نُفّذت الهجرة ثم التراجع خطوة وإعادة التطبيق محليًا. |
-| blade-views.md وcaching.md | واجهة المالك وبيانات الجلسة | ظل عرض النص مهربًا. لا نشارك HTML بين مستخدمين. |
-| style.md | pint.txt | اجتازت ملفات PHP السبعة المعنية بالتطبيق والاختبارات فحص التنسيق. |
+| security and routing | ChirpController lines 31 and 45, ChirpRequest lines 9–14, ChirpPolicy lines 10–17 | The server applies the author decision to editing, updating and deleting. The two-account tests pass. |
+| validation and architecture | ChirpRequest lines 16–19, ChirpController lines 22–40 | Shared rules filter both writes. The server assigns authorship. |
+| db-performance and eloquent | [SQL log](queries.json) and projection test | Two statements cover multiple authors. Only two author fields are loaded. |
+| advanced-queries and migrations | [Query plan](feed.json) and new migration | Ties have a secondary sort key. The temporary sort disappeared. The migration was applied, reversed and reapplied locally. |
+| blade-views and caching | Author menu and session context | The post remains escaped. Personalized HTML is not shared. |
+| style | [Pint](pint.txt) | Seven relevant PHP files passed. |
 
-يبقى قرار الإطلاق معلّقًا بسبب الحزم ودعم الإطار. مراجعة القواعد لا تُغني عن اختبارات بيئة الاستضافة الفعلية.
+The dependency and framework support issues remain release blockers. These checks cover the local environment only.

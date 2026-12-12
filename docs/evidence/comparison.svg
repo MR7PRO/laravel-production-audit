@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="422" viewBox="0 0 980 422" role="img" aria-labelledby="title desc">
+<title id="title">Before vs. after optimization</title>
+<desc id="desc">The first page gets faster and consumes less memory. SQL query count stays at two. All three reader permission checks now pass.</desc>
+<rect width="980" height="422" fill="#101f32" rx="14"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f7fafc">
+<text x="32" y="46" font-size="26" font-weight="bold">Before vs. after optimization</text>
+<g font-size="17"><circle cx="730" cy="39" r="7" fill="#ffab8d"/><text x="746" y="45">Before</text><circle cx="851" cy="39" r="7" fill="#51dcc0"/><text x="867" y="45">After</text></g>
+<text x="32" y="76" font-size="16" fill="#c3d5e8">Local feed · 500 posts · 25 authors · 11 timed runs per version</text>
+<path d="M32 92h916" stroke="#32475c"/><text x="32" y="133" font-size="18" font-weight="bold">Response time</text>
+<rect x="266" y="109" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="109" width="512.000" height="12" rx="6" fill="#ffab8d"/><text x="946" y="121" font-weight="bold" font-size="17" text-anchor="end" fill="#ffab8d">43.735 ms</text>
+<rect x="266" y="133" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="133" width="231.222" height="12" rx="6" fill="#51dcc0"/><text x="946" y="145" font-weight="bold" font-size="17" text-anchor="end" fill="#51dcc0">19.751 ms</text>
+<path d="M32 165h916" stroke="#32475c"/><text x="32" y="206" font-size="18" font-weight="bold">Added peak memory</text>
+<rect x="266" y="182" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="182" width="512.000" height="12" rx="6" fill="#ffab8d"/><text x="946" y="194" font-weight="bold" font-size="17" text-anchor="end" fill="#ffab8d">4.971 MB</text>
+<rect x="266" y="206" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="206" width="289.535" height="12" rx="6" fill="#51dcc0"/><text x="946" y="218" font-weight="bold" font-size="17" text-anchor="end" fill="#51dcc0">2.811 MB</text>
+<path d="M32 238h916" stroke="#32475c"/><text x="32" y="279" font-size="18" font-weight="bold">SQL statements</text>
+<rect x="266" y="255" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="255" width="512.000" height="12" rx="6" fill="#ffab8d"/><text x="946" y="267" font-weight="bold" font-size="17" text-anchor="end" fill="#ffab8d">2</text>
+<rect x="266" y="279" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="279" width="512.000" height="12" rx="6" fill="#51dcc0"/><text x="946" y="291" font-weight="bold" font-size="17" text-anchor="end" fill="#51dcc0">2</text>
+<path d="M32 311h916" stroke="#32475c"/><text x="32" y="352" font-size="18" font-weight="bold">Failed reader checks</text>
+<rect x="266" y="328" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="328" width="512.000" height="12" rx="6" fill="#ffab8d"/><text x="946" y="340" font-weight="bold" font-size="17" text-anchor="end" fill="#ffab8d">3 of 3</text>
+<rect x="266" y="352" width="512" height="12" fill="#263b53" rx="6"/><rect x="266" y="352" width="0.000" height="12" rx="6" fill="#51dcc0"/><text x="946" y="364" font-weight="bold" font-size="17" text-anchor="end" fill="#51dcc0">0 of 3</text>
+<text x="32" y="399" font-size="15" fill="#c3d5e8">Each row uses its own scale. The first page now shows 20 posts. Memory is measured above the pre-request allocation.</text></g></svg>

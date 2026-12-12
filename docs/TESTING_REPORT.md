@@ -1,39 +1,41 @@
-# الاختبارات وضمان الجودة
+# Testing and quality assurance
 
-**نجحت الاختبارات الـ37 مع 121 تحققًا.** أُعيد التشغيل من نسخة جديدة مسحوبة من GitHub. استُخدمت SQLite في الذاكرة للاختبارات وملف SQLite مستقل للمتصفح.
+**All 37 tests passed with 121 assertions.** A fresh GitHub checkout reproduced the result. PHPUnit used an in-memory SQLite database. The browser used a separate SQLite file.
 
-| المشكلة | الملف والسطر الأصلي | الخطورة | الحل |
+| Issue | File & Line | Severity | Suggested Solution |
 |---|---|---|---|
-| T1 غياب اختبارات تدفق المنشورات | routes/web.php 43–47 ومجلد tests/Feature | عالية | إضافة 12 اختبار Feature تغطي المسارات الخمسة والسياسة وحدود البيانات. |
-| T2 احتمال استخدام قاعدة التطبيق أثناء الاختبار | phpunit.xml 24–25 | عالية | فرض SQLite في الذاكرة وتحييد DATABASE_URL ورفض الإقلاع عند وجود إعدادات مخبأة. |
+| T1 · The original suite did not exercise the five post routes | `routes/web.php:43–47`, `tests/Feature/` | High | Add feature tests for the post lifecycle, authorization, input boundaries, errors and query behavior. |
+| T2 · Tests could inherit the application database | `phpunit.xml:24–25` | High | Force SQLite in memory, clear the database URL for tests and reject cached configuration at startup. |
 
-## مراحل التجربة
+## Test results
 
-| المرحلة | عدد الاختبارات | الناجحة | الفاشلة | التحققات المنفذة | الدليل |
+| Stage | Tests | Passed | Failed | Assertions reached | Evidence |
 |---|---:|---:|---:|---:|---|
-| حزمة المشروع الأصلية | 25 | 25 | 0 | 59 | [السجل](evidence/before/phpunit.txt) |
-| اختبارات المنشورات مع كود البداية | 12 | 5 | 7 | 48 | [مواضع الفشل](evidence/before/regression.txt) |
-| الاختبارات نفسها بعد الإصلاح | 12 | 12 | 0 | 62 | [السجل](evidence/after/regression.txt) |
-| الحزمة الكاملة بعد تحديث التبعيات | 37 | 37 | 0 | 121 | [السجل](evidence/after/phpunit.txt) |
+| Original suite | 25 | 25 | 0 | 59 | [Log](evidence/before/phpunit.txt) |
+| New tests against the original app | 12 | 5 | 7 | 48 | [Failures](evidence/before/regression.txt) |
+| Identical tests after fixes | 12 | 12 | 0 | 62 | [Log](evidence/after/regression.txt) |
+| Full suite after dependency updates | 37 | 37 | 0 | 121 | [Log](evidence/after/phpunit.txt) |
 
-قلة التحققات في التشغيل الأول لاختبارات المنشورات سببها توقف الاختبار عند أول فشل. لم تتغير حالات الاختبار بين التشغيلين. اختُصر HTML الطويل في سجل الفشل، وحُذفت المسارات المحلية من السجلات.
+A failing test stops at its first failed assertion. This explains why the initial run reached fewer assertions. The feature test file is identical at the [first failing revision](https://github.com/MR7PRO/laravel-production-audit/blob/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2/tests/Feature/ChirpTest.php) and in the final application. Local paths were removed from the archived output. Long rendered HTML was omitted from the ordering failure.
 
-## تغطية الحالات
+## Cases covered
 
-| ملف [ChirpTest.php](../tests/Feature/ChirpTest.php) | النتيجة المطلوبة والمثبتة |
+| Test location | Behavior checked |
 |---|---|
-| 20–34 | تحويل الضيف إلى تسجيل الدخول وغير المؤكد إلى التحقق، ومنع إنشاء سجل. |
-| 35–66 | قرارات المالك والقارئ، ورفض فتح المحرر والتعديل والحذف لغير المالك مع سلامة البيانات. |
-| 67–94 | إنشاء نص عربي من 255 محرفًا وقراءته وتعديله وحذفه. إسناد المؤلف للجلسة وعرض النص مهربًا. |
-| 95–115 | رفض الفراغ و256 محرفًا والمصفوفة في الإدخالين. إرجاع 404 بعد الحذف. |
-| 116–146 | اختبار الترتيب عند تساوي الوقت، وحد الاستعلامات، والأعمدة المحمّلة. |
+| [Guest and verification checks](../tests/Feature/ChirpTest.php#L20) | Guests reach login, unverified users reach verification and neither creates a record. |
+| [Policy and reader actions](../tests/Feature/ChirpTest.php#L35) | The author is allowed. A different user receives 403 for editing, updating and deleting. The record stays intact. |
+| [Owner lifecycle](../tests/Feature/ChirpTest.php#L67) | An author can post 255 Arabic characters, read, edit and delete. The session sets ownership and Blade escapes text. |
+| [Invalid and missing data](../tests/Feature/ChirpTest.php#L95) | Blank text, 256 characters and arrays fail on both write paths. A deleted record returns 404. |
+| [Feed behavior](../tests/Feature/ChirpTest.php#L116) | Tied timestamps, stable page boundaries, two queries and the author projection are checked. |
 
-لم يسجل فحص أنماط الاختبارات [قبل](evidence/before/laravel-testing.json) أو [بعد](evidence/after/laravel-testing.json) تنبيهات. اكتُشف نقص التغطية بمقارنة المسارات بالاختبارات الموجودة. نسبة النجاح لا تقيس نسبة تغطية الأسطر.
+The testing skill reported no test smells [before](evidence/before/laravel-testing.json) or [after](evidence/after/laravel-testing.json). Comparing registered routes to the test suite revealed the coverage gap. The pass rate does not measure line coverage.
 
-## تجربة الواجهة
+## Browser check
 
-شغّلنا Chromium عبر Playwright على عنوان loopback، وحُجبت طلبات المتصفح الخارجية. سُجّل حساب وهمي وفُتح رابط التحقق من السجل المحلي. ظهرت رسالة عربية جديدة، ثم تغير نصها وحُذفت من قائمة صاحبها. نجح الخروج والدخول مجددًا. راجع [سجل التجربة](evidence/after/browser.txt) و[نتيجة بناء الأصول](evidence/after/build.txt).
+Playwright drove Chromium on loopback with external requests blocked. A synthetic user registered and followed a signed verification link from local log mail. The user posted an Arabic message, edited it, deleted it through the author menu, signed out and logged in again.
 
-![قائمة صاحب المنشور في تجربة Chromium المحلية](evidence/after/feed.png)
+[Browser results](evidence/after/browser.txt) · [Vite build](evidence/after/build.txt) · [Local setup](../README.md#local-setup)
 
-لإعادة التجربة اتبع [دليل التشغيل](../README.md)، ثم شغّل `php artisan test --filter=ChirpTest` و`php artisan test`. لم نختبر خدمة بريد خارجية أو قاعدة إنتاج أو حملًا متزامنًا.
+![Local Chromium session showing the author menu for a synthetic Arabic post](evidence/after/feed.png)
+
+Run `php artisan test --filter=ChirpTest` for the focused tests and `php artisan test` for the full suite. External mail delivery, production databases and concurrent load were outside this test.
