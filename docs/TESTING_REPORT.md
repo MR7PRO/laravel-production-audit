@@ -38,6 +38,37 @@ The [replay script](../tools/verify_findings.py) checks that both copies of Chir
 
 The testing skill reported no test smells [before](evidence/before/laravel-testing.json) or [after](evidence/after/laravel-testing.json). Comparing registered routes to the test suite revealed the coverage gap. The pass rate does not measure line coverage.
 
+## Message validation replay
+
+Following [Ayham’s independent check](STUDENT_REVIEW.md#my-independent-check-of-message-validation), Codex tested both write paths against [9832931](https://github.com/MR7PRO/laravel-production-audit/tree/98329311706ffbd38f4e3da1a1411477f3e4bbbf). Each case used an authenticated author and a fresh in-memory SQLite fixture. The checks went through Laravel’s HTTP layer without a browser. Both routes use [the same validation rules](../app/Http/Requests/ChirpRequest.php#L16).
+
+| Submitted message | Create, starting with no rows | Update, starting with one row |
+|---|---|---|
+| Empty string | Field error, zero rows | Field error, original text preserved |
+| 255 Arabic letters | Accepted, one exact match | Accepted, same row contains the exact replacement |
+| 256 Arabic letters | Field error, zero rows | Field error, original text preserved |
+
+The accepted case matters because a handler that rejected every submission would also preserve the database in all four invalid cases. The [original regression test](../tests/Feature/ChirpTest.php#L95) covers whitespace, long input and arrays. This replay adds a literal empty string and checks the saved value immediately after each request, including an edit at the exact limit.
+
+Run this [supplementary check](evidence/post-review/ChirpBoundaryTest.php) separately from the project root. It is outside the 45-test suite and the before-and-after comparison.
+
+```sh
+vendor/bin/phpunit --testdox docs/evidence/post-review/ChirpBoundaryTest.php
+```
+
+PHP 8.2.32 and PHPUnit 10.5.67 produced the following results.
+
+```text
+ ✔ Message boundary with data set "create empty"
+ ✔ Message boundary with data set "create 255"
+ ✔ Message boundary with data set "create 256"
+ ✔ Message boundary with data set "update empty"
+ ✔ Message boundary with data set "update 255"
+ ✔ Message boundary with data set "update 256"
+
+OK (6 tests, 24 assertions)
+```
+
 ## Complete pagination checks
 
 The [additional test class](../tests/Feature/FeedPaginationTest.php) uses three authors and fixed timestamps. Seven cases cover 0, 1, 19, 20, 21, 40 and 41 posts. Each follows the paginator’s next link, compares the complete ordered IDs and rendered messages on every page, checks disjointness against all prior pages and verifies that navigation stops at the correct page. The combined sequence must match every saved ID exactly once. An eighth case gives the older post the larger ID to check that creation time still wins.

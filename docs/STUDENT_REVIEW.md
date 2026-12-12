@@ -10,6 +10,14 @@ I supervised the work on this assignment and personally reviewed the completed p
 
 The five judgments below summarize my answers to guided review questions in Arabic. I confirmed my review of the completed submission after the initial audit and before the follow-up verification.
 
+## My independent check of message validation
+
+I chose to check what happens to the data when a message fails validation. I tried an empty message and one over the length limit, first when creating a chirp and then when editing one. I compared the results with what I expected and checked the database. Neither input created a row, and the existing message stayed intact after each rejected edit.
+
+I concluded that the server needs to enforce the same rules on both operations to protect the data already stored. The [shared rules](../app/Http/Requests/ChirpRequest.php#L16) apply to [creation](../app/Http/Controllers/ChirpController.php#L22) and [editing](../app/Http/Controllers/ChirpController.php#L36). During my final review, I also compared the instructions and practices in the skills with the implementation and the reported results.
+
+*This account summarizes my own check, recorded after the work. The [separate six-case replay](TESTING_REPORT.md#message-validation-replay) records the exact inputs and results of the subsequent Codex run.*
+
 ## My assessment of five findings
 
 | Finding | My conclusion | Evidence for the assessor |
