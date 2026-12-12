@@ -1,0 +1,10 @@
+PHPUnit 10.5.67 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.32
+Configuration: phpunit.xml
+
+.....................................                             37 / 37 (100%)
+
+Time: 00:01.221, Memory: 46.50 MB
+
+OK (37 tests, 121 assertions)

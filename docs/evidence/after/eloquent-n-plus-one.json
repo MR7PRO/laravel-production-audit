@@ -1,0 +1,7 @@
+{
+  "queries": 2,
+  "requests": 1,
+  "threshold": 3,
+  "patterns": [],
+  "lazy_loading_violations": []
+}

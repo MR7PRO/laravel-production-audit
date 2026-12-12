@@ -1,0 +1,7 @@
+Playwright / Chromium 158.0.8127.0 | loopback | isolated SQLite | log mail | external requests blocked
+PASS  Registration redirects to email verification
+PASS  Signed verification link from local log opens dashboard
+PASS  Create and read an Arabic post
+PASS  Update and read changed content
+PASS  Delete from the author menu and confirm disappearance
+PASS  Logout and login again

@@ -1,0 +1,109 @@
+{
+  "counts": {
+    "high": 1,
+    "medium": 10,
+    "low": 0,
+    "info": 0
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "check": "raw-sql",
+      "file": "tools/measure.php",
+      "line": 59,
+      "title": "DB::select built with interpolated/concatenated values",
+      "fix": "Use bindings: ->whereRaw('price > ?', [$price]) or DB::select('... = ?', [$id]).",
+      "snippet": "$plan = DB::select('EXPLAIN QUERY PLAN '.$log[0]['query'], $log[0]['bindings']);"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+      "line": 38,
+      "title": "destroy() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function destroy(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/Auth/ConfirmablePasswordController.php",
+      "line": 26,
+      "title": "store() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function store(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/Auth/EmailVerificationNotificationController.php",
+      "line": 15,
+      "title": "store() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function store(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/Auth/NewPasswordController.php",
+      "line": 30,
+      "title": "store() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function store(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/Auth/PasswordController.php",
+      "line": 16,
+      "title": "update() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function update(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/Auth/PasswordResetLinkController.php",
+      "line": 26,
+      "title": "store() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function store(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/Auth/RegisteredUserController.php",
+      "line": 31,
+      "title": "store() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function store(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/ProfileController.php",
+      "line": 17,
+      "title": "edit() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function edit(Request $request): View"
+    },
+    {
+      "severity": "medium",
+      "check": "authorization",
+      "file": "app/Http/Controllers/ProfileController.php",
+      "line": 43,
+      "title": "destroy() has no visible authorization",
+      "fix": "Add $this->authorize()/Gate::authorize(), a FormRequest with authorize(), or a 'can:' route middleware (check routes/ before reporting).",
+      "snippet": "public function destroy(Request $request): RedirectResponse"
+    },
+    {
+      "severity": "medium",
+      "check": "blade-unescaped",
+      "file": "resources/views/components/text-input.blade.php",
+      "line": 3,
+      "title": "unescaped Blade output {!! !!}",
+      "fix": "Use {{ }}; if HTML is required, sanitize it first (e.g. a purifier) and document why.",
+      "snippet": "<input {{ $disabled ? 'disabled' : '' }} {!! $attributes->merge(['class' => 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm'"
+    }
+  ]
+}
