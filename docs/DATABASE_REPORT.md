@@ -25,6 +25,8 @@ The original feed had no pages and no defined order for tied timestamps. Its [fi
 
 The [paired test](../tests/Feature/ChirpTest.php#L116) freezes time and checks selected records at the 20/21 boundary. The [additional suite](../tests/Feature/FeedPaginationTest.php) follows the actual next links, matches every returned ID and rendered message to the fixture, and checks that the combined pages contain exactly the original IDs once each. It also verifies that a later timestamp wins over a higher ID. The secondary key gives a predictable order for a fixed dataset. Concurrent inserts can still shift offset-based pages. Cursor pagination is worth evaluating if users regularly browse deep into a changing feed.
 
+The [replayed SQL](evidence/submission/replay.txt) explains why the query log grew slightly. The revised SQL spells out the selected author columns, secondary sort key, limit and offset. The log stores query text, bindings and timing. It contains no result rows. Its byte length cannot measure the amount of data the database returned.
+
 ## P2 controlled comparison
 
 Could selecting fewer author fields explain the two-query result? Codex tested this on a disposable copy of [93b3e5a](https://github.com/MR7PRO/laravel-production-audit/tree/93b3e5a9d8721502a429141155db057aefba4434). Each request rendered the same 20 messages from 20 distinct authors with HTTP 200. The feed order, page size and view stayed fixed.

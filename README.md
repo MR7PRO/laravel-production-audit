@@ -2,7 +2,7 @@
 
 **Ayham Ayman Ismail Al-Hour** · Student ID **120221684** · Web Development 3 · 12 December 2026
 
-> ألف تحية إلك دكتور، معك أيهم من وسط النصيرات. أكتر إشي لفت انتباهي في الشغل إنّه بتجربة الصفحة على ٢٠٠٠ منشور، عدد الاستعلامات ضلّ اثنين قبل التعديل وبعده. الفرق كان في كمّية البيانات اللي بتحمّلها الصفحة، وعشان هيك حطّيت بالتقرير مقارنة كمان بحالة فيها ٢٠ منشور بس.
+> ألف تحية إلك دكتور، معك أيهم من وسط النصيرات. أكتر إشي لفت انتباهي إنّه مع ٢٠٠٠ منشور، عدد الاستعلامات ضلّ اثنين قبل التعديل وبعده. اللي فرّق كان عدد المنشورات اللي بتنعرض بأول صفحة. وفي تقرير الأداء حطّيت كمان شو صار لما كان عندنا ٢٠ منشور بس.
 
 **Local assessment passed. Production release is on hold.** All [51 tests passed with 243 assertions](docs/evidence/submission/phpunit.txt). The 25 original tests are joined by 12 paired regression cases, 8 pagination checks and 6 message boundary cases. The remaining dependency advisories and Laravel 10 support status require a separate upgrade before deployment.
 
@@ -11,6 +11,8 @@
 ## Project selection
 
 [Marcus Rangel’s Chirper](https://github.com/marcusvbrangel/chirper/tree/6f6819add5d2aeb07f40950db5fba4e6be34e2c5) is an existing [MIT-licensed](LICENSE) Laravel 10 application. It has working Blade views, authentication, an author policy, multiple controllers, User and Chirp models, Eloquent relationships and create, read, update and delete operations. The [imported baseline](https://github.com/MR7PRO/laravel-production-audit/tree/fde02a2359d3085f927e9a8c05cb990857e52a28) excludes the upstream GitHub Actions workflow to avoid automatically running it in a different repository.
+
+The project has two Eloquent models. [User::chirps()](app/Models/User.php#L47) and [Chirp::user()](app/Models/Chirp.php#L17) traverse the same one-to-many relationship in opposite directions. The [Chirp](app/Http/Controllers/ChirpController.php) and [Profile](app/Http/Controllers/ProfileController.php) controllers share the signed-in account with nine [authentication controllers](app/Http/Controllers/Auth). This small scope made it possible to test the complete author and reader workflows. The results concern this application and the measured SQLite fixtures.
 
 Codex assisted with the five skills, code review, tests, fixes and documentation. The audit used isolated local databases and synthetic accounts. No public application was deployed or load-tested.
 
@@ -23,6 +25,12 @@ Codex assisted with the five skills, code review, tests, fixes and documentation
 | 3 · Project Auditing | [Security](docs/SECURITY_REPORT.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Database](docs/DATABASE_REPORT.md) · [Code review](docs/CODE_REVIEW_REPORT.md) · [Testing](docs/TESTING_REPORT.md) |
 | 4 · Validation & Critical Thinking | [Student conclusions and evidence](docs/STUDENT_REVIEW.md#my-assessment-of-five-findings) · [Priority, causes, impact and five testable findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [False positives](docs/SECURITY_REPORT.md#false-positives-and-limitations) |
 | 5 · Fixing & Optimization | [Improvements](docs/IMPROVEMENTS.md) · [Pagination decision](docs/IMPROVEMENTS.md#pagination-decision) · [Before](docs/evidence/before) · [After](docs/evidence/after) |
+
+## Reviewing the evidence
+
+- [Why three scanner outputs stayed identical](docs/SKILLS.md#interpreting-identical-results) links both runs to the SQL, source rules and test results.
+- [Code review and change scope](docs/CODE_REVIEW_REPORT.md#scope-of-the-changes) maps pagination and each local tool to its audit purpose.
+- [Commit sequence](docs/IMPROVEMENTS.md#git-history) separates the read-only audit, failing tests, fixes and verification. A ZIP contains a snapshot. Use [GitHub history](https://github.com/MR7PRO/laravel-production-audit/commits/main/) or run `git log --stat --reverse` in a clone for the complete history.
 
 ## Results
 

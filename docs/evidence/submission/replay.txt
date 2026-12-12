@@ -1,0 +1,40 @@
+Local audit replay | SQLite in memory | one process per sample | synthetic data
+Each run used a clean export, matching dependencies and compiled assets. No baseline files were changed.
+
+BEFORE
+app dfa51a674586732303822a350b3f78583bd26748
+routes 52568eb8100ba75c1f5031e8596a8c3258d740d1
+tests 8171f89d6e0f62efaabe463aa8d337a6e9a08516
+database 70c7c69b101e6da08aa8bf817d8c34f7f3ec3605
+resources d4a34742818e1d68d560e7224282830a33ebcf08
+.claude/skills db5cc257c6afdc602f396eae2257365b83b0c22d
+php artisan route:list --path=chirps --json
+chirps.destroy, chirps.edit, chirps.index, chirps.store, chirps.update
+python tools/measure.py <output>
+Measured requests: 11 | median rendered rows: 500 | median queries: 2
+SQL: select * from "chirps" order by "created_at" desc
+SQL: select * from "users" where "users"."id" in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25)
+laravel-performance | exit 0 | matches before/laravel-performance.json | {"production":false,"counts":{"high":0,"medium":0,"low":0,"info":0},"findings":[]}
+laravel-testing | exit 0 | matches before/laravel-testing.json | {"counts":{"high":0,"medium":0,"low":0,"info":0},"findings":[]}
+eloquent-n-plus-one | exit 0 | matches before/eloquent-n-plus-one.json | {"queries":2,"requests":1,"threshold":3,"patterns":[],"lazy_loading_violations":[]}
+vendor/bin/phpunit
+OK (25 tests, 59 assertions)
+
+AFTER
+app c9bfb30b670f2b54cb4422739e409440af3fc008
+routes 52568eb8100ba75c1f5031e8596a8c3258d740d1
+tests c6833f9be1c5c42ae677e04268ee5fe84b1bf294
+database 1508fad99c5a0a8dd7bb658189ea3112d496f6b5
+resources 3584711bbea173c7ca4523ce2334bb86ec564919
+.claude/skills db5cc257c6afdc602f396eae2257365b83b0c22d
+php artisan route:list --path=chirps --json
+chirps.destroy, chirps.edit, chirps.index, chirps.store, chirps.update
+python tools/measure.py <output>
+Measured requests: 11 | median rendered rows: 20 | median queries: 2
+SQL: select * from "chirps" order by "created_at" desc, "id" desc limit 21 offset 0
+SQL: select "id", "name" from "users" where "users"."id" in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25)
+laravel-performance | exit 0 | matches after/laravel-performance.json | {"production":false,"counts":{"high":0,"medium":0,"low":0,"info":0},"findings":[]}
+laravel-testing | exit 0 | matches after/laravel-testing.json | {"counts":{"high":0,"medium":0,"low":0,"info":0},"findings":[]}
+eloquent-n-plus-one | exit 0 | matches after/eloquent-n-plus-one.json | {"queries":2,"requests":1,"threshold":3,"patterns":[],"lazy_loading_violations":[]}
+vendor/bin/phpunit
+OK (51 tests, 243 assertions)

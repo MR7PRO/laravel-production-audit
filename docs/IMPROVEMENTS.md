@@ -68,3 +68,19 @@ The [expanded measurement](PERFORMANCE_REPORT.md#seven-scenarios-across-four-pag
 | Browser and initial post-fix checks | [89ad5c0](https://github.com/MR7PRO/laravel-production-audit/commit/89ad5c0c91c2d4514120b1204657dffd1d33c977) |
 | Paired tests and broader timings | [5a59a30](https://github.com/MR7PRO/laravel-production-audit/commit/5a59a30ae8bc24b0474bc869cf9f5bf70e4e032b) |
 | Full pagination checks and controls | [d487cf8](https://github.com/MR7PRO/laravel-production-audit/commit/d487cf86591d9ef7ec289578136776c04bdd2f1d) |
+| Student review and supervision | [efc2d17](https://github.com/MR7PRO/laravel-production-audit/commit/efc2d176c337053327d073b46b50aa6abcf27de3) |
+| Post-review verification | [93b3e5a](https://github.com/MR7PRO/laravel-production-audit/commit/93b3e5a9d8721502a429141155db057aefba4434) |
+| Author query controls | [9832931](https://github.com/MR7PRO/laravel-production-audit/commit/98329311706ffbd38f4e3da1a1411477f3e4bbbf) |
+| Independent validation account and six boundary cases | [1c146fd](https://github.com/MR7PRO/laravel-production-audit/commit/1c146fdd824da8f75ccbd3ca0f53d2f97e4e17b9) |
+| Integration into the default test suite | [1ce64c7](https://github.com/MR7PRO/laravel-production-audit/commit/1ce64c7fed0a1d1c45b91071f771dac30f4ffbd6) |
+
+## Check the audit boundary
+
+The [initial review](evidence/before/review.md) records the unbounded feed, repeated validation and other findings before fixes. The [scope review](CODE_REVIEW_REPORT.md#scope-of-the-changes) explains the role of the pagination links and the measurement scripts. The [repeat run](evidence/submission/replay.txt) records the same five routes, the three unchanged scanner results and the integrated 51-test suite.
+
+From a Git clone, the first command below should exit successfully with no changes. The second prints the chronological history, including the later verification and documentation commits.
+
+```sh
+git diff --exit-code fde02a2 c1f8100 -- app routes resources database tests
+git log --stat --reverse
+```

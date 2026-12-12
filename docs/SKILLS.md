@@ -32,6 +32,18 @@ The five instruction files and four Python scripts matched the pinned upstream c
 
 The four scripts use read-mode file access for their inputs. The project runner writes their JSON reports to a separate directory. The final rerun reproduced the archived scanner findings after adding the eight pagination cases. Security still returned eleven signals, assessed in [the security report](SECURITY_REPORT.md#false-positives-and-limitations). The other three scripts found no matching patterns. The [deliberate fault checks](TESTING_REPORT.md#complete-pagination-checks) provide separate evidence that the new tests detect missing and duplicated messages.
 
+## Interpreting identical results
+
+Codex repeated the three checks below on separate local exports of [the initial audit](https://github.com/MR7PRO/laravel-production-audit/tree/c1f81007d5ae339ace1debb7762590f4ca7d3ad6) and [the integrated suite](https://github.com/MR7PRO/laravel-production-audit/tree/1ce64c7fed0a1d1c45b91071f771dac30f4ffbd6). The [execution record](evidence/submission/replay.txt) includes the Git tree IDs, route names, fresh SQL, exit codes, JSON results and PHPUnit totals. Both runs used the same five skills. Each detector reproduced its archived JSON on both revisions.
+
+| Check | Why the output repeated | Independent check |
+|---|---|---|
+| Performance | The [collection rules](../.claude/skills/laravel-performance/scripts/perf_audit.py#L364) look for `::all()` and [specific methods after get](../.claude/skills/laravel-performance/scripts/perf_audit.py#L375). The original feed ended with `->latest()->get()`. Both runs used local settings with `production: false`. | Rendering [500 posts](PERFORMANCE_REPORT.md#before-vs-after-optimization) exposed unbounded work. The same fixture now renders 20 on the first page. Production configuration still requires separate verification. |
+| Testing | The [script](../.claude/skills/laravel-testing/scripts/find_test_smells.py#L131) reads existing tests for selected patterns. It has no inventory of the five post routes to compare against missing tests. | Both revisions passed their own suites, 25 tests then 51. [Running the same 12 cases](evidence/paired-tests.txt) exposed seven failures on the original code. |
+| N+1 | Both requests fetched posts once and authors once. Neither SQL shape repeated three times. | [Removing eager loading in a temporary copy](DATABASE_REPORT.md#p2-controlled-comparison) produced 20 repeated lookups. The real change narrowed the author columns and bounded the page. |
+
+For the other two reviews, compare the [16 and 11 security signals](SECURITY_REPORT.md#false-positives-and-limitations) with the [initial](evidence/before/review.md) and [follow-up](evidence/after/review.md) Laravel Boost decisions. The security totals include unconfirmed signals. The rule checklist has no numeric score.
+
 ## Repeat the checks
 
 Follow [local setup](../README.md#local-setup) first. Use Python 3.10 or newer with PHP 8.2. Write new results to a separate directory to preserve the original evidence.
