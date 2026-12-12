@@ -1,0 +1,103 @@
+{
+  "median": {
+    "ms": 43.735,
+    "peak_delta_bytes": 4971056,
+    "html_bytes": 613915,
+    "rows": 500,
+    "query_count": 2
+  },
+  "samples": [
+    {
+      "ms": 80.051,
+      "peak_delta_bytes": 4971032,
+      "html_bytes": 613644,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 54.149,
+      "peak_delta_bytes": 4971056,
+      "html_bytes": 614127,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 43.062,
+      "peak_delta_bytes": 4971048,
+      "html_bytes": 613675,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 46.906,
+      "peak_delta_bytes": 4971056,
+      "html_bytes": 613915,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 43.735,
+      "peak_delta_bytes": 4971072,
+      "html_bytes": 614004,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 41.048,
+      "peak_delta_bytes": 4971024,
+      "html_bytes": 613652,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 37.244,
+      "peak_delta_bytes": 4966936,
+      "html_bytes": 613335,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 49.922,
+      "peak_delta_bytes": 4979216,
+      "html_bytes": 614681,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 39.795,
+      "peak_delta_bytes": 4971056,
+      "html_bytes": 613638,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 49.194,
+      "peak_delta_bytes": 4971088,
+      "html_bytes": 613926,
+      "rows": 500,
+      "query_count": 2
+    },
+    {
+      "ms": 37.827,
+      "peak_delta_bytes": 4979296,
+      "html_bytes": 614560,
+      "rows": 500,
+      "query_count": 2
+    }
+  ],
+  "plan": [
+    {
+      "id": 3,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCAN chirps"
+    },
+    {
+      "id": 13,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR ORDER BY"
+    }
+  ],
+  "sqlite": "3.46.1"
+}
