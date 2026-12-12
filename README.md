@@ -6,7 +6,7 @@
 
 **Local assessment passed. Production release is on hold.** All [45 tests passed with 219 assertions](docs/evidence/final/phpunit.txt). The 25 original tests are joined by 12 paired regression cases and 8 pagination checks. The remaining dependency advisories and Laravel 10 support status require a separate upgrade before deployment.
 
-[Review five verified findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [Browse the audit history](https://github.com/MR7PRO/laravel-production-audit/commits/main/) · [Run locally](#local-setup)
+[Personal review and supervision](docs/STUDENT_REVIEW.md) · [Review five verified findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [Browse the audit history](https://github.com/MR7PRO/laravel-production-audit/commits/main/) · [Run locally](#local-setup)
 
 ## Project selection
 
@@ -21,7 +21,7 @@ Codex assisted with the five skills, code review, tests, fixes and documentation
 | 1 · Project Selection & Setup | [Local setup](#local-setup), [browser results](docs/evidence/after/browser.txt) and [screenshot](docs/evidence/after/feed.png) |
 | 2 · AI Agent & Skills Setup | [Five installed skills](.claude/skills) and [sources, script review and instructions](docs/SKILLS.md#script-review-and-verification) |
 | 3 · Project Auditing | [Security](docs/SECURITY_REPORT.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Database](docs/DATABASE_REPORT.md) · [Code review](docs/CODE_REVIEW_REPORT.md) · [Testing](docs/TESTING_REPORT.md) |
-| 4 · Validation & Critical Thinking | [Student review](docs/IMPROVEMENTS.md#student-review) · [Priority, causes, impact and five testable findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [False positives](docs/SECURITY_REPORT.md#false-positives-and-limitations) |
+| 4 · Validation & Critical Thinking | [Student conclusions and evidence](docs/STUDENT_REVIEW.md#my-assessment-of-five-findings) · [Priority, causes, impact and five testable findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [False positives](docs/SECURITY_REPORT.md#false-positives-and-limitations) |
 | 5 · Fixing & Optimization | [Improvements](docs/IMPROVEMENTS.md) · [Pagination decision](docs/IMPROVEMENTS.md#pagination-decision) · [Before](docs/evidence/before) · [After](docs/evidence/after) |
 
 ## Results

@@ -18,7 +18,7 @@ Codex ran in a cloud workspace. The five pre-existing skills are stored under [`
 
 ## Script review and verification
 
-Codex performed this source review and final rerun. The [student review](IMPROVEMENTS.md#student-review) covers the five application findings. The table below identifies what each script reads and which conclusion still requires judgment.
+Codex inspected the scripts before the original run. The [student statement](STUDENT_REVIEW.md#student-statement) records the subsequent personal review of the completed project, including the skills and scripts. The table below identifies what each script reads and which conclusion still requires judgment.
 
 | Script or checklist | Input and behavior | Limit checked against the application |
 |---|---|---|
