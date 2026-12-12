@@ -54,7 +54,7 @@
 
                             </div>
 
-                            @if ($chirp->user->is(auth()->user()))
+                            @can('update', $chirp)
 
                                 <x-dropdown>
 
@@ -98,7 +98,7 @@
 
                                 </x-dropdown>
 
-                            @endif
+                            @endcan
 
                         </div>
 

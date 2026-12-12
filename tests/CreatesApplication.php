@@ -14,6 +14,10 @@ trait CreatesApplication
     {
         $app = require __DIR__.'/../bootstrap/app.php';
 
+        if ($app->configurationIsCached()) {
+            throw new \RuntimeException('Clear cached configuration before testing with SQLite in memory.');
+        }
+
         $app->make(Kernel::class)->bootstrap();
 
         return $app;
