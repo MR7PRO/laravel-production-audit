@@ -1,0 +1,9 @@
+270a9143c9b522c1a1132239b7e1a6287d9bbd959418ec3c27451f978a0d8d63  .claude/skills/eloquent-n-plus-one/SKILL.md
+96cef716f69a2cf587f27eb4f03a4adfbafbe58d0f1277cccaffdb67ba35c072  .claude/skills/laravel-best-practices/SKILL.md
+75d83dcec2b496b94de3a2b012a90d232fa39ea79aad4c831b88744fbbad41b0  .claude/skills/laravel-performance/SKILL.md
+60fb0b2f79f401fdf328c79d34b5fea1697b5177c7c43e36f0a72e0c8100b8b1  .claude/skills/laravel-security-review/SKILL.md
+dd626dfb30c643ec30acb6bb08612a7f3ae8a005b6e8b3956afc3638e4bbb03b  .claude/skills/laravel-testing/SKILL.md
+afe7fc58a39e97d4805b540fb9dcb58757329af8f17eb0afddaf22da1ecf9385  .claude/skills/eloquent-n-plus-one/scripts/find_n_plus_one.py
+1178c495bb8828ad74c755967a55543b98949b7b739becc6a74101f0122f3617  .claude/skills/laravel-performance/scripts/perf_audit.py
+37f72a73d5ab1ed884e9b264d4e1c459238443dc41b91a29c7e0e4f2fa8f7496  .claude/skills/laravel-security-review/scripts/laravel_security_scan.py
+27c69f7be10cf498308e9c2b10fde611fda690e6226272875d2b894cd1ba8731  .claude/skills/laravel-testing/scripts/find_test_smells.py

@@ -1,0 +1,9 @@
+FeedPaginationTest | disposable local copy | in-memory SQLite
+Variant                                    Tests    Failures    Errors
+Control (unchanged)                           8          0          0
+Omit the tenth rendered post                  8          5          0
+Render the tenth message twice                8          5          0
+Reverse the ID tie-breaker                    8          5          0
+Drop creation time from ordering              8          1          0
+Return 19 rows per page                       8          4          0
+Control (restored)                            8          0          0

@@ -1,0 +1,20 @@
+PHPUnit 10.5.67 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.32
+Configuration: phpunit.xml
+
+........                                                            8 / 8 (100%)
+
+Time: 00:00.382, Memory: 40.50 MB
+
+Feed Pagination (Tests\Feature\FeedPagination)
+ ✔ Every post appears once in order across all pages with data set "empty feed"
+ ✔ Every post appears once in order across all pages with data set "one post"
+ ✔ Every post appears once in order across all pages with data set "one short of a page"
+ ✔ Every post appears once in order across all pages with data set "exactly one page"
+ ✔ Every post appears once in order across all pages with data set "one post on page two"
+ ✔ Every post appears once in order across all pages with data set "exactly two pages"
+ ✔ Every post appears once in order across all pages with data set "one post on page three"
+ ✔ Creation time takes priority over id when timestamps differ
+
+OK (8 tests, 98 assertions)
