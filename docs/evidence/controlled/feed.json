@@ -1,0 +1,97 @@
+{
+  "median": {
+    "ms": 19.422,
+    "peak_delta_bytes": 2811952,
+    "html_bytes": 35623,
+    "rows": 20,
+    "query_count": 2
+  },
+  "samples": [
+    {
+      "ms": 27.963,
+      "peak_delta_bytes": 2811984,
+      "html_bytes": 35636,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 24.875,
+      "peak_delta_bytes": 2811960,
+      "html_bytes": 35623,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 21.648,
+      "peak_delta_bytes": 2811952,
+      "html_bytes": 35603,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 18.023,
+      "peak_delta_bytes": 2811960,
+      "html_bytes": 35613,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 17.459,
+      "peak_delta_bytes": 2811984,
+      "html_bytes": 35643,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 19.884,
+      "peak_delta_bytes": 2811944,
+      "html_bytes": 35624,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 17.905,
+      "peak_delta_bytes": 2811944,
+      "html_bytes": 35604,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 17.974,
+      "peak_delta_bytes": 2811952,
+      "html_bytes": 35637,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 18.215,
+      "peak_delta_bytes": 2811984,
+      "html_bytes": 35654,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 19.422,
+      "peak_delta_bytes": 2811952,
+      "html_bytes": 35613,
+      "rows": 20,
+      "query_count": 2
+    },
+    {
+      "ms": 20.18,
+      "peak_delta_bytes": 2811936,
+      "html_bytes": 35591,
+      "rows": 20,
+      "query_count": 2
+    }
+  ],
+  "plan": [
+    {
+      "id": 8,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCAN chirps USING INDEX chirps_feed_order"
+    }
+  ],
+  "sqlite": "3.46.1"
+}
