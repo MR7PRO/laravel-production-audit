@@ -21,7 +21,7 @@ Codex assisted with the five skills, code review, tests, fixes and documentation
 | 1 · Project Selection & Setup | [Local setup](#local-setup), [browser results](docs/evidence/after/browser.txt) and [screenshot](docs/evidence/after/feed.png) |
 | 2 · AI Agent & Skills Setup | [Five installed skills](.claude/skills) and [source revisions and instructions](docs/SKILLS.md) |
 | 3 · Project Auditing | [Security](docs/SECURITY_REPORT.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Database](docs/DATABASE_REPORT.md) · [Code review](docs/CODE_REVIEW_REPORT.md) · [Testing](docs/TESTING_REPORT.md) |
-| 4 · Validation & Critical Thinking | [Priority, causes, impact and five testable findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [False positives](docs/SECURITY_REPORT.md#false-positives-and-limitations) |
+| 4 · Validation & Critical Thinking | [Student review](docs/IMPROVEMENTS.md#student-review) · [Priority, causes, impact and five testable findings](docs/IMPROVEMENTS.md#five-findings-to-verify) · [False positives](docs/SECURITY_REPORT.md#false-positives-and-limitations) |
 | 5 · Fixing & Optimization | [Improvements and Git revisions](docs/IMPROVEMENTS.md) · [Before](docs/evidence/before) · [After](docs/evidence/after) |
 
 ## Results
@@ -36,7 +36,7 @@ Codex assisted with the five skills, code review, tests, fixes and documentation
 | Composer advisories including development packages | 106 | 42 |
 | Affected npm packages | 19 | 6 |
 
-The [benchmark](docs/PERFORMANCE_REPORT.md#measurement-method) measures one local HTTP kernel request. The full suite passed again from a fresh GitHub checkout.
+The table summarizes the original [500-post benchmark](docs/PERFORMANCE_REPORT.md#measurement-method). A [second comparison across four pages](docs/PERFORMANCE_REPORT.md#seven-scenarios-across-four-pages) recorded 154 responses. The first page took 84.14% less time at 2,000 posts and 3.492 ms more at 20 posts. The [paired test log](docs/evidence/paired-tests.txt) shows which seven tests changed from fail to pass and which five kept passing. The full suite passed again from a fresh GitHub checkout.
 
 ## Local setup
 

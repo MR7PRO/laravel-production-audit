@@ -1,0 +1,1447 @@
+{
+  "php": "8.2.32",
+  "runs_per_version": 11,
+  "authors": 25,
+  "sha256": {
+    "before": {
+      "composer.lock": "db0e9ce20955c9799e4fb1f0bf90fe5882034b08c6a0cee207f34c84fe77ef70",
+      "package-lock.json": "e9f046559dd294c0a857b9240490f5558abad95e0312f22a171824412f55c19d",
+      "app/Http/Controllers/ChirpController.php": "bb075947a7ad4bb37c115875265ad18bbad1b7ae65cbc09614625446cd97a941"
+    },
+    "after": {
+      "composer.lock": "e3bbb090a4ccbd04e5d7b71d5dcb66d76337b8c345845579c53648cb7d571550",
+      "package-lock.json": "d90a0b7609b6741d5b2e2c4f427b754c4159bc790d5aff392b81dbda8a4cee01",
+      "app/Http/Controllers/ChirpController.php": "a19799d7db06a1caeb0c5c66208ccb3356e3ba983ee0ba2071020d399197d5ee"
+    }
+  },
+  "scenarios": [
+    {
+      "page": "feed",
+      "posts": 0,
+      "median": {
+        "before": {
+          "ms": 16.003,
+          "peak_delta_bytes": 2455224,
+          "html_bytes": 12310,
+          "queries": 1,
+          "messages": 0,
+          "status": 200
+        },
+        "after": {
+          "ms": 16.747,
+          "peak_delta_bytes": 2462232,
+          "html_bytes": 12365,
+          "queries": 1,
+          "messages": 0,
+          "status": 200
+        }
+      },
+      "samples": {
+        "before": [
+          {
+            "ms": 21.552,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 14.488,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 15.379,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.146,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.003,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 21.381,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 21.749,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 20.929,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.408,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.657,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 14.405,
+            "peak_delta_bytes": 2455224,
+            "html_bytes": 12310,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          }
+        ],
+        "after": [
+          {
+            "ms": 17.259,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 20.791,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 28.211,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 20.804,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 14.859,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.859,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 15.511,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 14.533,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.874,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.138,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.747,
+            "peak_delta_bytes": 2462232,
+            "html_bytes": 12365,
+            "queries": 1,
+            "messages": 0,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "page": "feed",
+      "posts": 20,
+      "median": {
+        "before": {
+          "ms": 16.581,
+          "peak_delta_bytes": 2713672,
+          "html_bytes": 36746,
+          "queries": 2,
+          "messages": 20,
+          "status": 200
+        },
+        "after": {
+          "ms": 20.073,
+          "peak_delta_bytes": 2823912,
+          "html_bytes": 36801,
+          "queries": 2,
+          "messages": 20,
+          "status": 200
+        }
+      },
+      "samples": {
+        "before": [
+          {
+            "ms": 17.342,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 15.966,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 15.568,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 23.874,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 16.277,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 16.581,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 16.802,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.582,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 15.693,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 49.205,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 15.49,
+            "peak_delta_bytes": 2713672,
+            "html_bytes": 36746,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          }
+        ],
+        "after": [
+          {
+            "ms": 20.073,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 19.171,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 28.991,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 27.032,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 19.155,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 18.742,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 18.266,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.261,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.299,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.51,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.017,
+            "peak_delta_bytes": 2823912,
+            "html_bytes": 36801,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "page": "feed",
+      "posts": 500,
+      "median": {
+        "before": {
+          "ms": 41.005,
+          "peak_delta_bytes": 4967120,
+          "html_bytes": 612625,
+          "queries": 2,
+          "messages": 500,
+          "status": 200
+        },
+        "after": {
+          "ms": 19.036,
+          "peak_delta_bytes": 2811192,
+          "html_bytes": 35544,
+          "queries": 2,
+          "messages": 20,
+          "status": 200
+        }
+      },
+      "samples": {
+        "before": [
+          {
+            "ms": 36.779,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 41.041,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 38.657,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 38.032,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 40.483,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 43.664,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 41.005,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 75.14,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 42.133,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 48.949,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          },
+          {
+            "ms": 39.768,
+            "peak_delta_bytes": 4967120,
+            "html_bytes": 612625,
+            "queries": 2,
+            "messages": 500,
+            "status": 200
+          }
+        ],
+        "after": [
+          {
+            "ms": 18.281,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.993,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 18.964,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.522,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.325,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 19.984,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 19.036,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 18.345,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.912,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.787,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 19.324,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35544,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "page": "feed",
+      "posts": 2000,
+      "median": {
+        "before": {
+          "ms": 111.049,
+          "peak_delta_bytes": 12735256,
+          "html_bytes": 2415065,
+          "queries": 2,
+          "messages": 2000,
+          "status": 200
+        },
+        "after": {
+          "ms": 17.617,
+          "peak_delta_bytes": 2811192,
+          "html_bytes": 35564,
+          "queries": 2,
+          "messages": 20,
+          "status": 200
+        }
+      },
+      "samples": {
+        "before": [
+          {
+            "ms": 109.256,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 110.876,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 108.627,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 107.333,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 111.049,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 149.181,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 107.128,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 112.673,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 113.331,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 114.855,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          },
+          {
+            "ms": 129.6,
+            "peak_delta_bytes": 12735256,
+            "html_bytes": 2415065,
+            "queries": 2,
+            "messages": 2000,
+            "status": 200
+          }
+        ],
+        "after": [
+          {
+            "ms": 37.384,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.35,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.573,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.617,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.292,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.187,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 17.589,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 20.652,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 19.131,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 18.571,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          },
+          {
+            "ms": 19.258,
+            "peak_delta_bytes": 2811192,
+            "html_bytes": 35564,
+            "queries": 2,
+            "messages": 20,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "page": "editor",
+      "posts": 500,
+      "median": {
+        "before": {
+          "ms": 14.535,
+          "peak_delta_bytes": 2437584,
+          "html_bytes": 12442,
+          "queries": 1,
+          "messages": 1,
+          "status": 200
+        },
+        "after": {
+          "ms": 16.409,
+          "peak_delta_bytes": 2701688,
+          "html_bytes": 12442,
+          "queries": 1,
+          "messages": 1,
+          "status": 200
+        }
+      },
+      "samples": {
+        "before": [
+          {
+            "ms": 15.189,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 16.374,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 14.478,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 15.553,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 14.421,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 14.31,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 15.438,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 15.506,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 14.472,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 14.413,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 14.535,
+            "peak_delta_bytes": 2437584,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          }
+        ],
+        "after": [
+          {
+            "ms": 17.409,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 16.409,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 16.492,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 15.513,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 17.337,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 18.975,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 16.56,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 15.448,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 16.391,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 15.475,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          },
+          {
+            "ms": 15.115,
+            "peak_delta_bytes": 2701688,
+            "html_bytes": 12442,
+            "queries": 1,
+            "messages": 1,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "page": "dashboard",
+      "posts": 500,
+      "median": {
+        "before": {
+          "ms": 13.655,
+          "peak_delta_bytes": 2298520,
+          "html_bytes": 11897,
+          "queries": 0,
+          "messages": 0,
+          "status": 200
+        },
+        "after": {
+          "ms": 13.988,
+          "peak_delta_bytes": 2301264,
+          "html_bytes": 11897,
+          "queries": 0,
+          "messages": 0,
+          "status": 200
+        }
+      },
+      "samples": {
+        "before": [
+          {
+            "ms": 12.832,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.556,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.847,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 12.879,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 12.816,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.655,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 15.902,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.882,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 12.394,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 12.994,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 14.072,
+            "peak_delta_bytes": 2298520,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          }
+        ],
+        "after": [
+          {
+            "ms": 14.055,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.573,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 19.698,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.526,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 15.155,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.988,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 12.909,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 14.982,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 14.523,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.748,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 13.945,
+            "peak_delta_bytes": 2301264,
+            "html_bytes": 11897,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "page": "profile",
+      "posts": 500,
+      "median": {
+        "before": {
+          "ms": 17.047,
+          "peak_delta_bytes": 2442928,
+          "html_bytes": 22161,
+          "queries": 0,
+          "messages": 0,
+          "status": 200
+        },
+        "after": {
+          "ms": 16.676,
+          "peak_delta_bytes": 2446384,
+          "html_bytes": 22161,
+          "queries": 0,
+          "messages": 0,
+          "status": 200
+        }
+      },
+      "samples": {
+        "before": [
+          {
+            "ms": 15.121,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 22.696,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 17.898,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 15.64,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 18.713,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.042,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.086,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 17.047,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.648,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 17.487,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 17.138,
+            "peak_delta_bytes": 2442928,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          }
+        ],
+        "after": [
+          {
+            "ms": 15.802,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.262,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.676,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 20.143,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 15.546,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 15.868,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 17.592,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 20.806,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.922,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 20.411,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          },
+          {
+            "ms": 16.661,
+            "peak_delta_bytes": 2446384,
+            "html_bytes": 22161,
+            "queries": 0,
+            "messages": 0,
+            "status": 200
+          }
+        ]
+      }
+    }
+  ]
+}

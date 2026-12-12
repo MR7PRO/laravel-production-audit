@@ -8,7 +8,7 @@ The local fixture contained 500 posts by 25 authors. First-page response time an
 
 ## Five findings to verify
 
-Follow the failure link in each row, compare the expected behavior in the unchanged test, then check the [final 12-test run](evidence/after/regression.txt). The [application diff](https://github.com/MR7PRO/laravel-production-audit/compare/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2...34a7c43c2ffa17074b6a35e04e3ff5238f381312) isolates the corresponding fixes.
+The [paired test log](evidence/paired-tests.txt) maps each issue ID to the same tests before and after the fixes. The [final 12-test run](evidence/after/regression.txt) recorded 62 assertions. The [application diff](https://github.com/MR7PRO/laravel-production-audit/compare/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2...34a7c43c2ffa17074b6a35e04e3ff5238f381312) isolates the corresponding fixes.
 
 | Priority | Issue and root cause | Before and impact | Fix and verification |
 |---|---|---|---|
@@ -17,6 +17,20 @@ Follow the failure link in each row, compare the expected behavior in the unchan
 | 1 · High | S3 · The user model did not implement the email verification contract. | [An unverified account received 200](evidence/before/regression.txt#L12) on a protected page. | [Verification checks](../tests/Feature/ChirpTest.php#L27) now require a redirect and zero new posts. The [browser run](evidence/after/browser.txt) confirms access after verification. |
 | 2 · Medium | D2 · Creation time alone left ties unresolved. | [The order assertion failed](evidence/before/regression.txt#L53). Page boundaries were unpredictable for tied timestamps. | Add the ID as a secondary sort key. [The boundary test](../tests/Feature/ChirpTest.php#L116) uses 21 posts sharing one timestamp. |
 | 2 · Medium | P2 · Eager loading fetched every author column. | [Eight columns were loaded](evidence/before/regression.txt#L61), including fields unused by the template. This concerns hydration, not disclosure in HTML. | Select ID and name only. [The projection test](../tests/Feature/ChirpTest.php#L130) checks the fields and two-query budget. |
+
+## Student review
+
+**Ayham Ayman Ismail Al-Hour · Gaza · 12 December 2026**
+
+These are my conclusions from five evidence questions, translated from Arabic. Codex ran the local tests. The links below connect my judgments to the observed behavior.
+
+| Finding | Evidence considered | My conclusion |
+|---|---|---|
+| S1 · Access to the editor | [A reader received HTTP 200](evidence/before/regression.txt#L26) | Hiding the edit button is insufficient. The server must reject the reader’s request with HTTP 403. |
+| S2 · Ownership | [The author failed the permission check](evidence/before/regression.txt#L20) | The policy should compare the author relationship with the currently signed-in user. |
+| S3 · Email confirmation | [An unverified user reached the feed](evidence/before/regression.txt#L12) | A browser visiting this protected page should be redirected to the email verification notice. |
+| D2 · Equal timestamps | [The ordering check failed](evidence/before/regression.txt#L53) | When 21 posts share a timestamp, I would use the unique post ID as a second sort key so the page boundary stays predictable for the same records. |
+| P2 · Query interpretation | [Original SQL](evidence/before/queries.json) and [revised SQL](evidence/after/queries.json) | Both requests made two queries. The change reduced the fields loaded for each author from eight to two. The sample does not demonstrate an N+1 problem. |
 
 ## Other changes
 
@@ -28,6 +42,10 @@ Follow the failure link in each row, compare the expected behavior in the unchan
 | Medium | D1 · Sorting used temporary storage | A reversible index migration removed the temporary sort in the [SQLite plan](evidence/after/feed.json). |
 | Medium to low | C1–C3 · Repeated validation and unused stubs | Both write paths share the same validation rules. The registered routes stayed the same. |
 | Low locally | S5 · Debug default | Debugging is off in the example configuration. Registration uses local log mail. |
+
+## Cross-checks
+
+The [expanded measurement](PERFORMANCE_REPORT.md#seven-scenarios-across-four-pages) tested seven scenarios over four screens. The 2,000-post feed was 84.14% faster on the first page, while the 20-post feed took 3.492 ms longer. This supports a benefit for large feeds and rules out a claim of universal speedup. The [replay](TESTING_REPORT.md#paired-verification) confirms the five findings using identical test code on two checkouts.
 
 ## Decisions grounded in evidence
 

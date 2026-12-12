@@ -18,6 +18,12 @@
 
 A failing test stops at its first failed assertion. This explains why the initial run reached fewer assertions. The feature test file is identical at the [first failing revision](https://github.com/MR7PRO/laravel-production-audit/blob/1acc58824f22bdcdd5f0ee7cea7f613e3a04f7a2/tests/Feature/ChirpTest.php) and in the final application. Local paths were removed from the archived output. Long rendered HTML was omitted from the ordering failure.
 
+## Paired verification
+
+The [replay log](evidence/paired-tests.txt) lists the before and after verdict for each of the 12 cases. Seven failing tests represent five root causes because S1 covers three separate actions. The remaining five stayed green in both versions. These cases are already included in the total of 37.
+
+The [replay script](../tools/verify_findings.py) checks that both copies of ChirpTest.php are byte-for-byte identical, then compares the case names and outcomes in the two PHPUnit JUnit reports. It rejects errors, skipped cases or changes to the expected failure set. Follow the [two-checkout instructions](PERFORMANCE_REPORT.md#how-to-reproduce-the-comparison) to reproduce it. The expanded benchmark separately verified 154 local responses across four pages.
+
 ## Cases covered
 
 | Test location | Behavior checked |
